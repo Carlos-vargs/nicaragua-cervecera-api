@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->enum('status', ['Pendiente', 'Procesando', 'Completado', 'Cancelado'])->default('Pendiente');
+            $table->text('notes')->nullable();
             $table->timestamps();
         });
     }
