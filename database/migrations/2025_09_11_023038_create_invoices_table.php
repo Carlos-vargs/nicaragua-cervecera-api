@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
+            $table->decimal('subtotal'10, 2);
+            $table->decimal('iva', 10, 20);
+            $table->decimal('total', 15, 2);
+            $table->string('ruc', 20);
+            $table->string('payment_method', 50);
             $table->timestamps();
         });
     }
