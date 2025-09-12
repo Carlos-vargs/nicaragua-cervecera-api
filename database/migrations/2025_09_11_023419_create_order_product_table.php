@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->decimal('price', 10,2);
             $table->integer('quantity');
-            $table->decimal('total', 15,2);
+            $table->decimal('total', 10,2);
             $table->timestamps();
         });
     }

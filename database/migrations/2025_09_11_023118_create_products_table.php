@@ -13,18 +13,18 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->string('name',100);
+            $table->string('name');
             $table->text('description')->nullable();
             $table->decimal('price', 10, 2);
-            $table->integer('stock');
-            $table->string('type',50);
+            $table->decimal('stock', 10, 2);
+            $table->string('type');
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
+
+    * Reverse the migrations.
      */
     public function down(): void
     {

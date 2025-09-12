@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->decimal('subtotal', 10, 2);
             $table->decimal('iva', 10, 20);
-            $table->decimal('total', 15, 2);
-            $table->string('ruc', 20);
-            $table->string('payment_method', 50);
+            $table->decimal('total', 10, 2);
+            $table->string('ruc');
+            $table->string('payment_method');
             $table->timestamps();
         });
     }
