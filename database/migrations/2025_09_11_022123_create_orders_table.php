@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users');
             $table->foreignId('table_id')->nullable()->constrained('tables');
-            $table->enum('status', ['Pendiente', 'Procesando', 'Completado', 'Cancelado'])->default('Pendiente');
+            $table->enum('status', ['Pendiente', 'Procesando', 'Completado', 'Facturado', 'Cancelado'])->default('Pendiente');
             $table->text('notes')->nullable();
             $table->timestamps();
             $table->softDeletes();

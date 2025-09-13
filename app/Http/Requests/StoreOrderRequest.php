@@ -11,7 +11,7 @@ class StoreOrderRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return $this->user()?->can('Crear Ordenes');
     }
 
     /**
@@ -22,7 +22,10 @@ class StoreOrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'user_id' => ['required', 'exists:users,id'],
+            'table_id' => ['required', 'exists:tables,id'],
+            'status' => ['required', 'in:Pendiente,Procesando,Completado,Facturado,Cancelado'],
+            'notes' => ['nullable', 'string'],
         ];
     }
 }

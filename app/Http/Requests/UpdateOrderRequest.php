@@ -11,7 +11,7 @@ class UpdateOrderRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return $this->user()?->can('Actualizar Ordenes');
     }
 
     /**
@@ -22,7 +22,10 @@ class UpdateOrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'user_id' => ['sometimes', 'exists:users,id'],
+            'table_id' => ['sometimes', 'exists:tables,id'],
+            'status' => ['sometimes', 'in:Pendiente,Procesando,Completado,Facturado,Cancelado'],
+            'notes' => ['nullable', 'string'],
         ];
     }
 }
