@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RolePermissionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\TableController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -35,4 +36,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/products', [ProductController::class, 'store']);
     Route::put('/products/{product}', [ProductController::class, 'update']);
     Route::delete('/products/{product}', [ProductController::class, 'destroy']);
+
+    // Endpoints for table management
+    Route::get('/tables', [TableController::class, 'index']);
+    Route::get('/tables/{table}', [TableController::class, 'show']);
+    Route::post('/tables', [TableController::class, 'store']);
+    Route::put('/tables/{table}', [TableController::class, 'update']);
+    Route::delete('/tables/{table}', [TableController::class, 'destroy']);
 });

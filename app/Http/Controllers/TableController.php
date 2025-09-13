@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Table;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreTableRequest;
+use App\Http\Requests\UpdateTableRequest;
 
 class TableController extends Controller
 {
@@ -12,23 +13,17 @@ class TableController extends Controller
      */
     public function index()
     {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        $perPage = request()->query('per_page', 50);
+        return response()->json(Table::paginate($perPage));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreTableRequest $request)
     {
-        //
+        $table = Table::create($request->validated());
+        return response()->json($table, 201);
     }
 
     /**
@@ -36,23 +31,16 @@ class TableController extends Controller
      */
     public function show(Table $table)
     {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Table $table)
-    {
-        //
+        return response()->json($table);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Table $table)
+    public function update(UpdateTableRequest $request, Table $table)
     {
-        //
+        $table->update($request->validated());
+        return response()->json($table);
     }
 
     /**
@@ -60,6 +48,7 @@ class TableController extends Controller
      */
     public function destroy(Table $table)
     {
-        //
+        $table->delete();
+        return response()->json(['message' => 'Mesa eliminada correctamente.']);
     }
 }

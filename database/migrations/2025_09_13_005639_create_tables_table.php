@@ -16,6 +16,7 @@ return new class extends Migration
             $table->enum('state', ['Disponible', 'Ocupada', 'Reservada'])->default('Disponible');
             $table->integer('number');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
