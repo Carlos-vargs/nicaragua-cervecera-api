@@ -23,10 +23,11 @@ class StoreInvoiceRequest extends FormRequest
     {
         return [
             'order_id' => ['required', 'exists:orders,id'],
-            'subtotal' => ['required', 'numeric', 'min:0'],
-            'iva' => ['required', 'numeric', 'min:0'],
-            'total' => ['required', 'numeric', 'min:0'],
+            'subtotal' => ['required', 'integer', 'min:0'],
+            'iva' => ['required', 'integer', 'min:0'],
+            'total' => ['required', 'integer', 'min:0'],
             'payment_method' => ['nullable', 'string', 'max:255'],
+            'currency' => ['nullable', 'string', 'max:10'],
         ];
     }
 }

@@ -48,13 +48,15 @@ class Order extends Model
             $subtotal = $this->products->sum(function ($product) {
                 return $product->pivot->total;
             });
-            $iva = round($subtotal * 0.15, 2); // IVA 15%
-            $total = $subtotal + $iva;
+            // Multiplica por 100 para guardar en centavos
+            $subtotalCents = intval(round($subtotal * 100));
+            $ivaCents = intval(round($subtotalCents * 0.15));
+            $totalCents = $subtotalCents + $ivaCents;
 
             $this->invoice()->create([
-                'subtotal' => $subtotal,
-                'iva' => $iva,
-                'total' => $total,
+                'subtotal' => $subtotalCents,
+                'iva' => $ivaCents,
+                'total' => $totalCents,
                 'payment_method' => null,
             ]);
         }

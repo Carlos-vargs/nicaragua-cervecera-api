@@ -22,18 +22,9 @@ class Invoice extends Model
         'total',
         'payment_method',
         'order_id',
+        'currency',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'subtotal' => 'decimal:2',
-        'iva' => 'decimal:2',
-        'total' => 'decimal:2',
-    ];
 
     /**
      * Get the order that owns the Invoice

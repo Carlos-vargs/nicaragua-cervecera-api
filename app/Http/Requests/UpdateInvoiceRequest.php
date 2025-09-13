@@ -23,10 +23,11 @@ class UpdateInvoiceRequest extends FormRequest
     {
         return [
             'order_id' => ['sometimes', 'exists:orders,id'],
-            'subtotal' => ['sometimes', 'numeric', 'min:0'],
-            'iva' => ['sometimes', 'numeric', 'min:0'],
-            'total' => ['sometimes', 'numeric', 'min:0'],
+            'subtotal' => ['sometimes', 'integer', 'min:0'],
+            'iva' => ['sometimes', 'integer', 'min:0'],
+            'total' => ['sometimes', 'integer', 'min:0'],
             'payment_method' => ['nullable', 'string', 'max:255'],
+            'currency' => ['nullable', 'string', 'max:10'],
         ];
     }
 }
