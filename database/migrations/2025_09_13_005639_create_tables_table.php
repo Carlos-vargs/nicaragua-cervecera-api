@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('tables', function (Blueprint $table) {
             $table->id();
-            $table->enum('state');
+            $table->enum('state', ['Disponible', 'Ocupada', 'Reservada'])->default('Disponible');
             $table->integer('number');
             $table->timestamps();
         });
