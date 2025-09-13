@@ -13,12 +13,14 @@ return new class extends Migration
     {
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('order_id')->constrained('orders');
             $table->decimal('subtotal', 10, 2);
             $table->decimal('iva', 10, 20);
             $table->decimal('total', 10, 2);
             $table->string('ruc');
             $table->string('payment_method');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
