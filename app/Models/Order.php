@@ -19,6 +19,7 @@ class Order extends Model
      */
     protected $fillable = [
         'user_id',
+        'table_id',
         'status',
         'notes',
     ];
@@ -41,5 +42,15 @@ class Order extends Model
     public function invoice(): HasOne
     {
         return $this->hasOne(Invoice::class,);
+    }
+
+    /**
+     * Get the table that owns the Order
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function table(): BelongsTo
+    {
+        return $this->belongsTo(Table::class);
     }
 }

@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users');
+            $table->foreignId('table_id')->nullable()->constrained('tables');
             $table->enum('status', ['Pendiente', 'Procesando', 'Completado', 'Cancelado'])->default('Pendiente');
             $table->text('notes')->nullable();
             $table->timestamps();
