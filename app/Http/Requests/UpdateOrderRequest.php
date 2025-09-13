@@ -26,6 +26,11 @@ class UpdateOrderRequest extends FormRequest
             'table_id' => ['sometimes', 'exists:tables,id'],
             'status' => ['sometimes', 'in:Pendiente,Procesando,Completado,Facturado,Cancelado'],
             'notes' => ['nullable', 'string'],
+            'products' => ['sometimes', 'array'],
+            'products.*.product_id' => ['required_with:products', 'exists:products,id'],
+            'products.*.price' => ['required_with:products', 'numeric', 'min:0'],
+            'products.*.quantity' => ['required_with:products', 'integer', 'min:1'],
+            'products.*.total' => ['required_with:products', 'numeric', 'min:0'],
         ];
     }
 }

@@ -24,6 +24,18 @@ class OrderController extends Controller
     public function store(StoreOrderRequest $request)
     {
         $order = Order::create($request->validated());
+
+        // Vincular productos a la orden
+        $products = [];
+        foreach ($request->input('products', []) as $item) {
+            $products[$item['product_id']] = [
+                'price' => $item['price'],
+                'quantity' => $item['quantity'],
+                'total' => $item['total'],
+            ];
+        }
+        $order->products()->attach($products);
+
         return new OrderResource($order);
     }
 
@@ -41,6 +53,20 @@ class OrderController extends Controller
     public function update(UpdateOrderRequest $request, Order $order)
     {
         $order->update($request->validated());
+
+        // Actualizar productos vinculados si vienen en la request
+        if ($request->has('products')) {
+            $products = [];
+            foreach ($request->input('products', []) as $item) {
+                $products[$item['product_id']] = [
+                    'price' => $item['price'],
+                    'quantity' => $item['quantity'],
+                    'total' => $item['total'],
+                ];
+            }
+            $order->products()->sync($products);
+        }
+
         return new OrderResource($order);
     }
 

@@ -26,6 +26,11 @@ class StoreOrderRequest extends FormRequest
             'table_id' => ['required', 'exists:tables,id'],
             'status' => ['required', 'in:Pendiente,Procesando,Completado,Facturado,Cancelado'],
             'notes' => ['nullable', 'string'],
+            'products' => ['required', 'array', 'min:1'],
+            'products.*.product_id' => ['required', 'exists:products,id'],
+            'products.*.price' => ['required', 'numeric', 'min:0'],
+            'products.*.quantity' => ['required', 'integer', 'min:1'],
+            'products.*.total' => ['required', 'numeric', 'min:0'],
         ];
     }
 }
