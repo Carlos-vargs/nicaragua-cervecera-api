@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
@@ -10,6 +11,7 @@ use App\Models\User;
 
 class RolePermissionController extends Controller
 {
+  use AuthorizesRequests;
   /**
    * Crea un nuevo rol.
    * @param Request $request
@@ -20,7 +22,9 @@ class RolePermissionController extends Controller
     $request->validate([
       'name' => 'required|string|unique:roles,name',
     ]);
+
     $role = Role::create(['name' => $request->name]);
+
     return response()->json(['role' => $role], 201);
   }
 
@@ -34,7 +38,9 @@ class RolePermissionController extends Controller
     $request->validate([
       'name' => 'required|string|unique:permissions,name',
     ]);
+
     $permission = Permission::create(['name' => $request->name]);
+
     return response()->json(['permission' => $permission], 201);
   }
 
@@ -45,12 +51,16 @@ class RolePermissionController extends Controller
    */
   public function assignRoleToUser(Request $request)
   {
+    $this->authorize('assign-role');
+
     $request->validate([
       'user_id' => 'required|exists:users,id',
       'role' => 'required|exists:roles,name',
     ]);
+
     $user = User::find($request->user_id);
     $user->assignRole($request->role);
+
     return response()->json(['message' => 'Role assigned successfully']);
   }
 
@@ -65,8 +75,10 @@ class RolePermissionController extends Controller
       'role' => 'required|exists:roles,name',
       'permission' => 'required|exists:permissions,name',
     ]);
+
     $role = Role::findByName($request->role);
     $role->givePermissionTo($request->permission);
+
     return response()->json(['message' => 'Permission assigned to role successfully']);
   }
 }
