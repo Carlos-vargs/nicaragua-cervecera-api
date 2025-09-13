@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class UserController extends Controller
@@ -18,27 +19,19 @@ class UserController extends Controller
   }
 
   /**
-   * Mostrar un usuario por ID.
+   * Mostrar un usuario por modelo.
    */
-  public function show($id)
+  public function show(User $user)
   {
-    $user = User::findOrFail($id);
     return response()->json($user);
   }
 
   /**
    * Crear un usuario.
    */
-  public function store(Request $request)
+  public function store(StoreUserRequest $request)
   {
-    $this->authorize('create-user');
-
-    $data = $request->validate([
-      'name' => 'required|string|max:255',
-      'email' => 'required|string|email|max:255|unique:users',
-      'password' => 'required|string|min:8',
-      'phone' => 'nullable|string|max:20',
-    ]);
+    $data = $request->validated();
     $data['password'] = bcrypt($data['password']);
     $user = User::create($data);
     return response()->json($user, 201);
@@ -47,15 +40,9 @@ class UserController extends Controller
   /**
    * Actualizar un usuario.
    */
-  public function update(Request $request, $id)
+  public function update(UpdateUserRequest $request, User $user)
   {
-    $user = User::findOrFail($id);
-    $data = $request->validate([
-      'name' => 'sometimes|string|max:255',
-      'email' => 'sometimes|string|email|max:255|unique:users,email,' . $id,
-      'password' => 'sometimes|string|min:8',
-      'phone' => 'nullable|string|max:20',
-    ]);
+    $data = $request->validated();
     if (isset($data['password'])) {
       $data['password'] = bcrypt($data['password']);
     }
@@ -66,9 +53,8 @@ class UserController extends Controller
   /**
    * Eliminar (soft delete) un usuario.
    */
-  public function destroy($id)
+  public function destroy(User $user)
   {
-    $user = User::findOrFail($id);
     $user->delete();
     return response()->json(['message' => 'Usuario eliminado correctamente']);
   }
