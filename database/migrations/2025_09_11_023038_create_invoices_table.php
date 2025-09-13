@@ -17,8 +17,7 @@ return new class extends Migration
             $table->decimal('subtotal', 10, 2);
             $table->decimal('iva', 10, 20);
             $table->decimal('total', 10, 2);
-            $table->string('ruc');
-            $table->string('payment_method');
+            $table->string('payment_method')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
