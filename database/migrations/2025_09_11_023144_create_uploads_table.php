@@ -13,9 +13,10 @@ return new class extends Migration
     {
         Schema::create('uploads', function (Blueprint $table) {
             $table->id();
-            $table->integer('quantity');
-            $table->decimal('subtotal', 10, 2);
-            $table->timestamps();
+            $table->string('name');
+            $table->string('type');
+            $table->string('source');
+            $table->$table->timestamps();
         });
     }
 
