@@ -11,7 +11,7 @@ class StoreProductRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return $this->user()?->can('Crear Productos');
     }
 
     /**
@@ -22,7 +22,13 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'stock' => ['required', 'numeric', 'min:0'],
+            'type' => ['required', 'string', 'max:255'],
+            'files' => ['sometimes', 'array'],
+            'files.*' => ['file', 'mimes:jpg,jpeg,png,gif,webp', 'max:5120'],
         ];
     }
 }

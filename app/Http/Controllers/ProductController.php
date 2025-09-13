@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
+use App\Http\Resources\ProductResource;
 use App\Models\Product;
+use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
@@ -13,7 +15,20 @@ class ProductController extends Controller
      */
     public function index()
     {
-        //
+        $query = Product::query();
+
+        if ($name = request()->query('name')) {
+            $query->where('name', 'like', '%' . $name . '%');
+        }
+        if ($price = request()->query('price')) {
+            $query->where('price', $price);
+        }
+        if ($type = request()->query('type')) {
+            $query->where('type', $type);
+        }
+
+        $perPage = request()->query('per_page', 50);
+        return ProductResource::collection($query->paginate($perPage));
     }
 
     /**
@@ -21,7 +36,21 @@ class ProductController extends Controller
      */
     public function store(StoreProductRequest $request)
     {
-        //
+        $product = Product::create($request->validated());
+
+        // Si hay archivos en la request, los vinculamos al producto usando UploadController
+        if ($request->hasFile('files')) {
+            $uploadController = new UploadController();
+            $uploadRequest = new Request();
+            $uploadRequest->files->set('files', $request->file('files'));
+            $uploadRequest->merge([
+                'uploadable_id' => $product->id,
+                'uploadable_type' => Product::class,
+            ]);
+            $uploadController->store($uploadRequest);
+        }
+
+        return new ProductResource($product);
     }
 
     /**
@@ -29,7 +58,7 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        //
+        return new ProductResource($product);
     }
 
     /**
@@ -37,7 +66,21 @@ class ProductController extends Controller
      */
     public function update(UpdateProductRequest $request, Product $product)
     {
-        //
+        $product->update($request->validated());
+
+        // Si hay archivos en la request, los vinculamos al producto usando UploadController
+        if ($request->hasFile('files')) {
+            $uploadController = new UploadController();
+            $uploadRequest = new Request();
+            $uploadRequest->files->set('files', $request->file('files'));
+            $uploadRequest->merge([
+                'uploadable_id' => $product->id,
+                'uploadable_type' => Product::class,
+            ]);
+            $uploadController->store($uploadRequest);
+        }
+
+        return new ProductResource($product);
     }
 
     /**
@@ -45,6 +88,7 @@ class ProductController extends Controller
      */
     public function destroy(Product $product)
     {
-        //
+        $product->delete();
+        return response()->json(['message' => 'Producto eliminado correctamente.']);
     }
 }

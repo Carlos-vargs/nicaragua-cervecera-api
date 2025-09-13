@@ -11,7 +11,7 @@ class UpdateProductRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return $this->user()?->can('Actualizar Productos');
     }
 
     /**
@@ -22,7 +22,13 @@ class UpdateProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => ['sometimes', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'price' => ['sometimes', 'numeric', 'min:0'],
+            'stock' => ['sometimes', 'numeric', 'min:0'],
+            'type' => ['sometimes', 'string', 'max:255'],
+            'files' => ['sometimes', 'array'],
+            'files.*' => ['file', 'mimes:jpg,jpeg,png,gif,webp', 'max:5120'],
         ];
     }
 }
