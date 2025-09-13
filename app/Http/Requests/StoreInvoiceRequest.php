@@ -11,7 +11,7 @@ class StoreInvoiceRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return $this->user()?->can('Crear Facturas');
     }
 
     /**
@@ -22,7 +22,11 @@ class StoreInvoiceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'order_id' => ['required', 'exists:orders,id'],
+            'subtotal' => ['required', 'numeric', 'min:0'],
+            'iva' => ['required', 'numeric', 'min:0'],
+            'total' => ['required', 'numeric', 'min:0'],
+            'payment_method' => ['nullable', 'string', 'max:255'],
         ];
     }
 }

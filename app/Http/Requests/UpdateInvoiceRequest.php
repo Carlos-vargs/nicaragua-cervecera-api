@@ -11,7 +11,7 @@ class UpdateInvoiceRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return $this->user()?->can('Actualizar Facturas');
     }
 
     /**
@@ -22,7 +22,11 @@ class UpdateInvoiceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'order_id' => ['sometimes', 'exists:orders,id'],
+            'subtotal' => ['sometimes', 'numeric', 'min:0'],
+            'iva' => ['sometimes', 'numeric', 'min:0'],
+            'total' => ['sometimes', 'numeric', 'min:0'],
+            'payment_method' => ['nullable', 'string', 'max:255'],
         ];
     }
 }

@@ -13,7 +13,8 @@ class InvoiceController extends Controller
      */
     public function index()
     {
-        //
+        $perPage = request()->query('per_page', 50);
+        return response()->json(Invoice::paginate($perPage));
     }
 
     /**
@@ -21,7 +22,8 @@ class InvoiceController extends Controller
      */
     public function store(StoreInvoiceRequest $request)
     {
-        //
+        $invoice = Invoice::create($request->validated());
+        return response()->json($invoice, 201);
     }
 
     /**
@@ -29,7 +31,7 @@ class InvoiceController extends Controller
      */
     public function show(Invoice $invoice)
     {
-        //
+        return response()->json($invoice);
     }
 
     /**
@@ -37,7 +39,8 @@ class InvoiceController extends Controller
      */
     public function update(UpdateInvoiceRequest $request, Invoice $invoice)
     {
-        //
+        $invoice->update($request->validated());
+        return response()->json($invoice);
     }
 
     /**
@@ -45,6 +48,7 @@ class InvoiceController extends Controller
      */
     public function destroy(Invoice $invoice)
     {
-        //
+        $invoice->delete();
+        return response()->json(['message' => 'Factura eliminada correctamente.']);
     }
 }
