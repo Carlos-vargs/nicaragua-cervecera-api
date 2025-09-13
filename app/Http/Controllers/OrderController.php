@@ -24,18 +24,7 @@ class OrderController extends Controller
     public function store(StoreOrderRequest $request)
     {
         $order = Order::create($request->validated());
-
-        // Vincular productos a la orden
-        $products = [];
-        foreach ($request->input('products', []) as $item) {
-            $products[$item['product_id']] = [
-                'price' => $item['price'],
-                'quantity' => $item['quantity'],
-                'total' => $item['total'],
-            ];
-        }
-        $order->products()->attach($products);
-
+        $this->syncOrderProducts($order, $request->input('products', []));
         return new OrderResource($order);
     }
 
@@ -56,15 +45,7 @@ class OrderController extends Controller
 
         // Actualizar productos vinculados si vienen en la request
         if ($request->has('products')) {
-            $products = [];
-            foreach ($request->input('products', []) as $item) {
-                $products[$item['product_id']] = [
-                    'price' => $item['price'],
-                    'quantity' => $item['quantity'],
-                    'total' => $item['total'],
-                ];
-            }
-            $order->products()->sync($products);
+            $this->syncOrderProducts($order, $request->input('products', []));
         }
 
         return new OrderResource($order);
@@ -77,5 +58,30 @@ class OrderController extends Controller
     {
         $order->delete();
         return response()->json(['message' => 'Orden eliminada correctamente.']);
+    }
+
+    /**
+     * Sincroniza los productos de una orden con la tabla pivote.
+     *
+     * @param \App\Models\Order $order
+     * @param array $products
+     * @return void
+     */
+    private function syncOrderProducts(Order $order, array $products)
+    {
+        $pivotData = [];
+        foreach ($products as $item) {
+            $pivotData[$item['product_id']] = [
+                'price' => $item['price'],
+                'quantity' => $item['quantity'],
+                'total' => $item['total'],
+            ];
+        }
+        // Si la orden ya existe, sincroniza; si es nueva, adjunta
+        if ($order->exists) {
+            $order->products()->sync($pivotData);
+        } else {
+            $order->products()->attach($pivotData);
+        }
     }
 }

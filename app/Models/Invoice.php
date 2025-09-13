@@ -20,7 +20,6 @@ class Invoice extends Model
         'subtotal',
         'iva',
         'total',
-        'ruc',
         'payment_method',
         'order_id',
     ];

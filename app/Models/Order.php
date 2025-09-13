@@ -26,6 +26,41 @@ class Order extends Model
     ];
 
     /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        static::updated(function ($order) {
+            $order->generateInvoice();
+        });
+    }
+
+    /**
+     * Genera la factura si el estado es 'Facturado' y no existe ya una factura.
+     *
+     * @return void
+     */
+    private function generateInvoice()
+    {
+        if ($this->status === 'Facturado' && !$this->invoice) {
+            $subtotal = $this->products->sum(function ($product) {
+                return $product->pivot->total;
+            });
+            $iva = round($subtotal * 0.15, 2); // IVA 15%
+            $total = $subtotal + $iva;
+
+            $this->invoice()->create([
+                'subtotal' => $subtotal,
+                'iva' => $iva,
+                'total' => $total,
+                'payment_method' => null,
+            ]);
+        }
+    }
+
+    /**
      * Get the user that owns the Order
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
