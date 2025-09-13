@@ -13,9 +13,11 @@ return new class extends Migration
     {
         Schema::create('order_product', function (Blueprint $table) {
             $table->id();
-            $table->decimal('price', 10,2);
+            $table->foreignId('order_id')->constrained('orders');
+            $table->foreignId('product_id')->constrained('products');
+            $table->decimal('price', 10, 2);
             $table->integer('quantity');
-            $table->decimal('total', 10,2);
+            $table->decimal('total', 10, 2);
             $table->timestamps();
         });
     }
