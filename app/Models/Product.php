@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
@@ -43,5 +44,15 @@ class Product extends Model
         return $this->belongsToMany(Order::class, 'order_product')
             ->withPivot('price', 'quantity', 'total')
             ->withTimestamps();
+    }
+
+    /**
+     * Get all of the uploads for the Product
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     */
+    public function uploads(): MorphMany
+    {
+        return $this->morphMany(Upload::class, 'uploadable');
     }
 }
