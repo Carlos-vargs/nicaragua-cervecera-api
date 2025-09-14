@@ -10,6 +10,9 @@ use Spatie\Permission\Models\Permission;
 
 class AdminSeeder extends Seeder
 {
+  /**
+   * Run the database seeds.
+   */
   public function run(): void
   {
     // 1. Crear usuario Administrador
