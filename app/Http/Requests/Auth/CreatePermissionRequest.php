@@ -23,6 +23,7 @@ class CreatePermissionRequest extends FormRequest
   {
     return [
       'name' => 'required|string|unique:permissions,name',
+      'module' => 'required|string',
     ];
   }
 }

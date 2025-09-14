@@ -34,7 +34,10 @@ class RolePermissionController extends Controller
    */
   public function createPermission(CreatePermissionRequest $request)
   {
-    $permission = Permission::create(['name' => $request->name]);
+    $permission = Permission::create([
+      'name' => $request->name,
+      'module' => $request->module,
+    ]);
 
     return response()->json(['permission' => $permission], 201);
   }
