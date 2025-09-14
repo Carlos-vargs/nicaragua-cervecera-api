@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use Illuminate\Http\Request;
+use App\Http\Requests\Auth\CreateRoleRequest;
+use App\Http\Requests\Auth\CreatePermissionRequest;
+use App\Http\Requests\Auth\AssignRoleToUserRequest;
+use App\Http\Requests\Auth\AssignPermissionToRoleRequest;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 use App\Models\User;
@@ -17,12 +20,8 @@ class RolePermissionController extends Controller
    * @param Request $request
    * @return \Illuminate\Http\JsonResponse
    */
-  public function createRole(Request $request)
+  public function createRole(CreateRoleRequest $request)
   {
-    $request->validate([
-      'name' => 'required|string|unique:roles,name',
-    ]);
-
     $role = Role::create(['name' => $request->name]);
 
     return response()->json(['role' => $role], 201);
@@ -33,12 +32,8 @@ class RolePermissionController extends Controller
    * @param Request $request
    * @return \Illuminate\Http\JsonResponse
    */
-  public function createPermission(Request $request)
+  public function createPermission(CreatePermissionRequest $request)
   {
-    $request->validate([
-      'name' => 'required|string|unique:permissions,name',
-    ]);
-
     $permission = Permission::create(['name' => $request->name]);
 
     return response()->json(['permission' => $permission], 201);
@@ -49,13 +44,8 @@ class RolePermissionController extends Controller
    * @param Request $request
    * @return \Illuminate\Http\JsonResponse
    */
-  public function assignRoleToUser(Request $request)
+  public function assignRoleToUser(AssignRoleToUserRequest $request)
   {
-    $request->validate([
-      'user_id' => 'required|exists:users,id',
-      'role' => 'required|exists:roles,name',
-    ]);
-
     $user = User::find($request->user_id);
     $user->assignRole($request->role);
 
@@ -67,13 +57,8 @@ class RolePermissionController extends Controller
    * @param Request $request
    * @return \Illuminate\Http\JsonResponse
    */
-  public function assignPermissionToRole(Request $request)
+  public function assignPermissionToRole(AssignPermissionToRoleRequest $request)
   {
-    $request->validate([
-      'role' => 'required|exists:roles,name',
-      'permission' => 'required|exists:permissions,name',
-    ]);
-
     $role = Role::findByName($request->role);
     $role->givePermissionTo($request->permission);
 
