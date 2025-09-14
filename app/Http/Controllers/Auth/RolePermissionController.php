@@ -51,8 +51,6 @@ class RolePermissionController extends Controller
    */
   public function assignRoleToUser(Request $request)
   {
-    $this->authorize('assign-role');
-
     $request->validate([
       'user_id' => 'required|exists:users,id',
       'role' => 'required|exists:roles,name',
