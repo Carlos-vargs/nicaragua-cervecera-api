@@ -27,8 +27,6 @@ class InvoiceFactory extends Factory
             'subtotal' => $this->faker->randomFloat(2, 5, 400),
             'iva' => $this->faker->randomFloat(2, 1, 100),
             'total' => $this->faker->randomFloat(2, 10, 500),
-            'status' => $this->faker->randomElement(['Pagado', 'Pendiente', 'Cancelado']),
-            'notes' => $this->faker->sentence(),
         ];
     }
 }

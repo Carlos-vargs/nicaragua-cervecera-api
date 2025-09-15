@@ -6,22 +6,28 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use App\Models\Table;
 use App\Models\User;
+use Spatie\Permission\Models\Permission;
 
-class TableEndpointsTest extends TestCase
+class TableControllerTest extends TestCase
 {
     use RefreshDatabase;
 
+    /**
+     * Set up the test environment.
+     */
     protected function setUp(): void
     {
         parent::setUp();
+
         $permisos = [
             'Ver Mesas',
             'Crear Mesas',
             'Actualizar Mesas',
             'Eliminar Mesas'
         ];
+
         foreach ($permisos as $permiso) {
-            \Spatie\Permission\Models\Permission::firstOrCreate([
+            Permission::firstOrCreate([
                 'name' => $permiso,
                 'guard_name' => 'sanctum',
                 'module' => 'Mesa'
@@ -33,10 +39,14 @@ class TableEndpointsTest extends TestCase
             'password' => bcrypt('password'),
             'phone' => '123456789'
         ]);
+
         $user->givePermissionTo($permisos);
         $this->actingAs($user, 'sanctum');
     }
 
+    /**
+     * Test para listar mesas.
+     */
     public function test_can_list_tables()
     {
         Table::factory()->count(3)->create();
@@ -49,6 +59,9 @@ class TableEndpointsTest extends TestCase
             ]);
     }
 
+    /**
+     * Test para mostrar una mesa específica.
+     */
     public function test_can_show_table()
     {
         $table = Table::factory()->create();
@@ -61,6 +74,9 @@ class TableEndpointsTest extends TestCase
             ]);
     }
 
+    /**
+     * Test para crear una mesa.
+     */
     public function test_can_create_table()
     {
         $data = [
@@ -75,6 +91,9 @@ class TableEndpointsTest extends TestCase
             ]);
     }
 
+    /**
+     * Test para actualizar una mesa.
+     */
     public function test_can_update_table()
     {
         $table = Table::factory()->create();
@@ -90,6 +109,9 @@ class TableEndpointsTest extends TestCase
             ]);
     }
 
+    /**
+     * Test para eliminar una mesa.
+     */
     public function test_can_delete_table()
     {
         $table = Table::factory()->create();

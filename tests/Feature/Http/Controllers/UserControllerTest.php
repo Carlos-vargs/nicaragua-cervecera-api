@@ -5,11 +5,15 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use App\Models\User;
+use Spatie\Permission\Models\Permission;
 
-class UserEndpointsTest extends TestCase
+class UserControllerTest extends TestCase
 {
     use RefreshDatabase;
 
+    /**
+     * Set up the test environment.
+     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -20,8 +24,9 @@ class UserEndpointsTest extends TestCase
             'Actualizar Usuarios',
             'Eliminar Usuarios'
         ];
+
         foreach ($permisos as $permiso) {
-            \Spatie\Permission\Models\Permission::firstOrCreate([
+            Permission::firstOrCreate([
                 'name' => $permiso,
                 'guard_name' => 'sanctum',
                 'module' => 'Usuario'
@@ -38,6 +43,9 @@ class UserEndpointsTest extends TestCase
         $this->actingAs($user, 'sanctum');
     }
 
+    /**
+     * Test para listar usuarios.
+     */
     public function test_can_list_users()
     {
         User::factory()->count(3)->create();
@@ -48,6 +56,9 @@ class UserEndpointsTest extends TestCase
             ]);
     }
 
+    /**
+     * Test para mostrar un usuario específico.
+     */
     public function test_can_show_user()
     {
         $user = User::factory()->create();
@@ -61,6 +72,9 @@ class UserEndpointsTest extends TestCase
             ]);
     }
 
+    /**
+     * Test para crear un nuevo usuario.
+     */
     public function test_can_create_user()
     {
         $data = [
@@ -78,6 +92,9 @@ class UserEndpointsTest extends TestCase
             ]);
     }
 
+    /**
+     * Test para actualizar un usuario.
+     */
     public function test_can_update_user()
     {
         $user = User::factory()->create();
@@ -96,6 +113,9 @@ class UserEndpointsTest extends TestCase
             ]);
     }
 
+    /**
+     * Test para eliminar un usuario.
+     */
     public function test_can_delete_user()
     {
         $user = User::factory()->create();
