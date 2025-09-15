@@ -27,10 +27,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Endpoints for user management
     Route::get('/users', [UserController::class, 'index']);
-    Route::get('/users/{id}', [UserController::class, 'show']);
+    Route::get('/users/{user}', [UserController::class, 'show']);
     Route::post('/users', [UserController::class, 'store']);
-    Route::put('/users/{id}', [UserController::class, 'update']);
-    Route::delete('/users/{id}', [UserController::class, 'destroy']);
+    Route::put('/users/{user}', [UserController::class, 'update']);
+    Route::delete('/users/{user}', [UserController::class, 'destroy']);
 
     // Endpoints for product management
     Route::get('/products', [ProductController::class, 'index']);
@@ -59,4 +59,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/invoices', [InvoiceController::class, 'store']);
     Route::put('/invoices/{invoice}', [InvoiceController::class, 'update']);
     Route::delete('/invoices/{invoice}', [InvoiceController::class, 'destroy']);
+
+        // Endpoints for upload management
+        Route::get('/uploads', [\App\Http\Controllers\UploadController::class, 'index']);
+        Route::post('/uploads', [\App\Http\Controllers\UploadController::class, 'store']);
+        Route::delete('/uploads/{upload}', [\App\Http\Controllers\UploadController::class, 'destroy']);
 });
