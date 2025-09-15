@@ -19,7 +19,7 @@ return new class extends Migration
             $table->decimal('stock', 10, 2);
             $table->string('type');
             $table->enum('discount_type', ['percentage', 'fixed'])->nullable()->after('type');
-            $table->decimal('discount_value', 8, 2)->nullable()->after('discount_type');
+            $table->decimal('discount_value', 12, 2)->nullable()->after('discount_type');
             $table->timestamps();
             $table->softDeletes();
         });
