@@ -59,9 +59,4 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/invoices', [InvoiceController::class, 'store']);
     Route::put('/invoices/{invoice}', [InvoiceController::class, 'update']);
     Route::delete('/invoices/{invoice}', [InvoiceController::class, 'destroy']);
-
-        // Endpoints for upload management
-        Route::get('/uploads', [\App\Http\Controllers\UploadController::class, 'index']);
-        Route::post('/uploads', [\App\Http\Controllers\UploadController::class, 'store']);
-        Route::delete('/uploads/{upload}', [\App\Http\Controllers\UploadController::class, 'destroy']);
 });
