@@ -36,8 +36,9 @@ class UpdateProductRequest extends FormRequest
                     $discountType = $this->input('discount_type');
                     $price = $this->input('price');
                     // If price is not in the request, try to get it from the route model (for update)
-                    if ($price === null && $this->route('product')) {
-                        $price = $this->route('product')->price ?? null;
+                    if ($price === null) {
+                        $product = $this->route()?->parameter('product');
+                        $price = $product?->price ?? null;
                     }
                     if ($discountType === 'percentage' && $value > 100) {
                         $fail('The discount percentage may not be greater than 100.');
