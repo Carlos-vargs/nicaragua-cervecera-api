@@ -23,6 +23,8 @@ class Product extends Model
         'price',
         'stock',
         'type',
+        'discount_type',
+        'discount_value',
     ];
 
     /**
@@ -33,6 +35,7 @@ class Product extends Model
     protected $casts = [
         'price' => 'decimal:2',
         'stock' => 'decimal:2',
+        'discount_value' => 'decimal:2',
     ];
 
     /**

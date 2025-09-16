@@ -27,6 +27,25 @@ class StoreProductRequest extends FormRequest
             'price' => ['required', 'numeric', 'min:0'],
             'stock' => ['required', 'numeric', 'min:0'],
             'type' => ['required', 'string', 'max:255'],
+            'discount_type' => ['nullable', 'string', 'in:percentage,fixed'],
+            'discount_value' => [
+                'nullable',
+                'numeric',
+                'min:0',
+                function ($attribute, $value, $fail) {
+                    $discountType = $this->input('discount_type');
+                    $price = $this->input('price');
+
+                    if ($discountType === 'percentage' && $value > 100) {
+                        $fail('The discount percentage may not be greater than 100.');
+                    }
+                    if ($discountType === 'fixed') {
+                        if ($value > $price) {
+                            $fail('The fixed discount may not be greater than the product price.');
+                        }
+                    }
+                },
+            ],
             'files' => ['sometimes', 'array'],
             'files.*' => ['file', 'mimes:jpg,jpeg,png,gif,webp', 'max:5120'],
         ];
