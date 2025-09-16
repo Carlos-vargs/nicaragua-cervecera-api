@@ -24,7 +24,7 @@ Esta API permite administrar usuarios, roles, permisos, órdenes, productos y fa
 
 ```
 
-2. Nos hubicamos dentro del repositorio una vez clonado con el comando siguiente:
+2. Nos ubicamos dentro del repositorio una vez clonado con el comando siguiente:
 
 ```bash
   cd nicaragua-cervecera-api
