@@ -64,48 +64,48 @@ php artisan serve
 
 ### Autenticación
 
--   `POST /api/login` → Iniciar sesión y obtener token
--   `POST /api/register` → Registrar nuevo usuario
+- `POST /api/login` → Iniciar sesión y obtener token
+- `POST /api/register` → Registrar nuevo usuario
 
 ---
 
 ### Usuarios
 
--   `GET /api/users` → Listar todos los usuarios
--   `GET /api/users/{id}` → Mostrar un usuario por ID
--   `POST /api/users` → Crear un usuario
--   `PUT /api/users/{id}` → Actualizar un usuario
--   `DELETE /api/users/{id}` → Eliminar un usuario
+- `GET /api/users` → Listar todos los usuarios
+- `GET /api/users/{id}` → Mostrar un usuario por ID
+- `POST /api/users` → Crear un usuario
+- `PUT /api/users/{id}` → Actualizar un usuario
+- `DELETE /api/users/{id}` → Eliminar un usuario
 
 ---
 
 ### Productos
 
--   `GET /api/products` → Listar productos
--   `GET /api/products/{id}` → Mostrar un producto por ID
--   `POST /api/products` → Crear producto
--   `PUT /api/products/{id}` → Actualizar producto
--   `DELETE /api/products/{id}` → Eliminar producto
+- `GET /api/products` → Listar productos
+- `GET /api/products/{id}` → Mostrar un producto por ID
+- `POST /api/products` → Crear producto
+- `PUT /api/products/{id}` → Actualizar producto
+- `DELETE /api/products/{id}` → Eliminar producto
 
 ---
 
 ### Órdenes
 
--   `GET /api/orders` → Listar órdenes
--   `GET /api/orders/{id}` → Mostrar una orden
--   `POST /api/orders` → Crear orden
--   `PUT /api/orders/{id}` → Actualizar orden
--   `DELETE /api/orders/{id}` → Eliminar orden
+- `GET /api/orders` → Listar órdenes
+- `GET /api/orders/{id}` → Mostrar una orden
+- `POST /api/orders` → Crear orden
+- `PUT /api/orders/{id}` → Actualizar orden
+- `DELETE /api/orders/{id}` → Eliminar orden
 
 ---
 
 ### Facturas
 
--   `GET /api/invoices` → Listar facturas
--   `GET /api/invoices/{id}` → Mostrar una factura por ID
--   `POST /api/invoices` → Crear factura
--   `PUT /api/invoices/{id}` → Actualizar factura
--   `DELETE /api/invoices/{id}` → Eliminar factura
+- `GET /api/invoices` → Listar facturas
+- `GET /api/invoices/{id}` → Mostrar una factura por ID
+- `POST /api/invoices` → Crear factura
+- `PUT /api/invoices/{id}` → Actualizar factura
+- `DELETE /api/invoices/{id}` → Eliminar factura
 
 ### Ejemplos de uso
 
