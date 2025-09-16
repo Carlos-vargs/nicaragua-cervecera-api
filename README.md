@@ -1,5 +1,8 @@
 
-![Logo](resources/assets/logo.png)
+<p align="center">
+    <img src="resources/assets/logo.png" width="400" alt="Nicaragua Cervecera Logo">
+</p>
+
 
 
 <p align="center">
