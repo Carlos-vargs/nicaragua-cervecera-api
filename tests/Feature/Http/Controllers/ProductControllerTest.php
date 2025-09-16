@@ -84,7 +84,7 @@ class ProductControllerTest extends TestCase
      */
     public function test_can_create_product()
     {
-        $product = Product::factory()->create();
+        $product = Product::factory()->make();
         $response = $this->postJson('/api/products', $product->toArray());
         $response->assertStatus(201)
             ->assertJsonFragment([
