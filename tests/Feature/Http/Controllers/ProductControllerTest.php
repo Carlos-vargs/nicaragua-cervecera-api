@@ -64,10 +64,7 @@ class ProductControllerTest extends TestCase
      */
     public function test_can_show_product()
     {
-        $product = Product::factory()->create([
-            'discount_type' => 'percentage',
-            'discount_value' => 10.00,
-        ]);
+        $product = Product::factory()->create();
         $response = $this->getJson("/api/products/{$product->id}");
         $response->assertStatus(200)
             ->assertJsonFragment([
@@ -77,8 +74,8 @@ class ProductControllerTest extends TestCase
                 'price' => $product->price,
                 'stock' => $product->stock,
                 'type' => $product->type,
-                'discount_type' => 'percentage',
-                'discount_value' => '10.00',
+                'discount_type' => $product->discount_type,
+                'discount_value' => $product->discount_value,
             ]);
     }
 
@@ -87,25 +84,17 @@ class ProductControllerTest extends TestCase
      */
     public function test_can_create_product()
     {
-        $data = [
-            'name' => 'Cerveza Rubia',
-            'description' => 'Cerveza clara y refrescante',
-            'price' => 50.00,
-            'stock' => 100.00,
-            'type' => 'rubia',
-            'discount_type' => 'fixed',
-            'discount_value' => 5.00,
-        ];
-        $response = $this->postJson('/api/products', $data);
+        $product = Product::factory()->create();
+        $response = $this->postJson('/api/products', $product->toArray());
         $response->assertStatus(201)
             ->assertJsonFragment([
-                'name' => 'Cerveza Rubia',
-                'description' => 'Cerveza clara y refrescante',
-                'price' => '50.00',
-                'stock' => '100.00',
-                'type' => 'rubia',
-                'discount_type' => 'amount',
-                'discount_value' => '5.00',
+                'name' => $product->name,
+                'description' => $product->description,
+                'price' => $product->price,
+                'stock' => $product->stock,
+                'type' => $product->type,
+                'discount_type' => $product->discount_type,
+                'discount_value' => $product->discount_value,
             ]);
     }
 

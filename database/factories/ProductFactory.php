@@ -16,7 +16,9 @@ class ProductFactory extends Factory
       'description' => $this->faker->sentence(),
       'price' => $this->faker->randomFloat(2, 10, 100),
       'stock' => $this->faker->randomFloat(2, 0, 500),
-      'type' => $this->faker->randomElement(['rubia', 'negra', 'roja', 'artesanal'])
+      'type' => $this->faker->randomElement(['rubia', 'negra', 'roja', 'artesanal']),
+      'discount_type' => $this->faker->randomElement(['percentage', 'fixed']),
+      'discount_value' => $this->faker->randomFloat(2, 0, 100),
     ];
   }
 }
