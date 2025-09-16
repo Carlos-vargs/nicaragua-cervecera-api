@@ -1,6 +1,6 @@
 
 <p align="center">
-    <img src="resources/assets/logo.png" width="400" alt="Nicaragua Cervecera Logo">
+    <img src="resources/assets/logo.png" width="250" alt="Nicaragua Cervecera Logo">
 </p>
 
 
