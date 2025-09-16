@@ -21,6 +21,8 @@ class ProductResource extends JsonResource
       'price' => $this->price,
       'stock' => $this->stock,
       'type' => $this->type,
+      'discount_type' => $this->discount_type,
+      'discount_value' => $this->discount_value,
       'uploads' => UploadResource::collection($this->uploads),
     ];
   }

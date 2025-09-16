@@ -27,6 +27,8 @@ class StoreProductRequest extends FormRequest
             'price' => ['required', 'numeric', 'min:0'],
             'stock' => ['required', 'numeric', 'min:0'],
             'type' => ['required', 'string', 'max:255'],
+            'discount_type' => ['nullable', 'string', 'in:percentage,fixed'],
+            'discount_value' => ['nullable', 'numeric', 'min:0'],
             'files' => ['sometimes', 'array'],
             'files.*' => ['file', 'mimes:jpg,jpeg,png,gif,webp', 'max:5120'],
         ];

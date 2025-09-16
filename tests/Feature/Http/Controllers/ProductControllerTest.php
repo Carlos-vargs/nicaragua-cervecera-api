@@ -54,7 +54,7 @@ class ProductControllerTest extends TestCase
         $response->assertStatus(200)
             ->assertJsonStructure([
                 'data' => [
-                    '*' => ['id', 'name', 'description', 'price', 'stock', 'type']
+                    '*' => ['id', 'name', 'description', 'price', 'stock', 'type', 'discount_type', 'discount_value']
                 ]
             ]);
     }
@@ -64,7 +64,10 @@ class ProductControllerTest extends TestCase
      */
     public function test_can_show_product()
     {
-        $product = Product::factory()->create();
+        $product = Product::factory()->create([
+            'discount_type' => 'percentage',
+            'discount_value' => 10.00,
+        ]);
         $response = $this->getJson("/api/products/{$product->id}");
         $response->assertStatus(200)
             ->assertJsonFragment([
@@ -73,7 +76,9 @@ class ProductControllerTest extends TestCase
                 'description' => $product->description,
                 'price' => $product->price,
                 'stock' => $product->stock,
-                'type' => $product->type
+                'type' => $product->type,
+                'discount_type' => 'percentage',
+                'discount_value' => '10.00',
             ]);
     }
 
@@ -87,7 +92,9 @@ class ProductControllerTest extends TestCase
             'description' => 'Cerveza clara y refrescante',
             'price' => 50.00,
             'stock' => 100.00,
-            'type' => 'rubia'
+            'type' => 'rubia',
+            'discount_type' => 'fixed',
+            'discount_value' => 5.00,
         ];
         $response = $this->postJson('/api/products', $data);
         $response->assertStatus(201)
@@ -96,7 +103,9 @@ class ProductControllerTest extends TestCase
                 'description' => 'Cerveza clara y refrescante',
                 'price' => '50.00',
                 'stock' => '100.00',
-                'type' => 'rubia'
+                'type' => 'rubia',
+                'discount_type' => 'amount',
+                'discount_value' => '5.00',
             ]);
     }
 
@@ -111,7 +120,9 @@ class ProductControllerTest extends TestCase
             'description' => 'Cerveza oscura y fuerte',
             'price' => 60.00,
             'stock' => 80.00,
-            'type' => 'negra'
+            'type' => 'negra',
+            'discount_type' => 'percentage',
+            'discount_value' => 15.00,
         ];
         $response = $this->putJson("/api/products/{$product->id}", $data);
         $response->assertStatus(200)
@@ -120,7 +131,9 @@ class ProductControllerTest extends TestCase
                 'description' => 'Cerveza oscura y fuerte',
                 'price' => '60.00',
                 'stock' => '80.00',
-                'type' => 'negra'
+                'type' => 'negra',
+                'discount_type' => 'percentage',
+                'discount_value' => '15.00',
             ]);
     }
 
