@@ -28,7 +28,29 @@ class UpdateProductRequest extends FormRequest
             'stock' => ['sometimes', 'numeric', 'min:0'],
             'type' => ['sometimes', 'string', 'max:255'],
             'discount_type' => ['nullable', 'string', 'in:percentage,fixed'],
-            'discount_value' => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'discount_value' => [
+                'nullable',
+                'numeric',
+                'min:0',
+                function ($attribute, $value, $fail) {
+                    $discountType = $this->input('discount_type');
+                    $price = $this->input('price');
+                    // If price is not in the request, try to get it from the route model (for update)
+                    if ($price === null && $this->route('product')) {
+                        $price = $this->route('product')->price ?? null;
+                    }
+                    if ($discountType === 'percentage' && $value > 100) {
+                        $fail('The discount percentage may not be greater than 100.');
+                    }
+                    if ($discountType === 'fixed') {
+                        if ($price === null) {
+                            $fail('Product price is required to validate fixed discount.');
+                        } elseif ($value > $price) {
+                            $fail('The fixed discount may not be greater than the product price.');
+                        }
+                    }
+                },
+            ],
             'files' => ['sometimes', 'array'],
             'files.*' => ['file', 'mimes:jpg,jpeg,png,gif,webp', 'max:5120'],
         ];
