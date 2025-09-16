@@ -11,7 +11,6 @@
 
 
 # Nicaragua Cervecera API
-#API 
 
 
 API REST desarrollada en **Laravel** para la gestión de pedidos, productos, facturación y usuarios de **Nicaragua Cervecera**, un bar y restaurante dedicado a la producción y comercialización de cervezas artesanales en Nicaragua.
