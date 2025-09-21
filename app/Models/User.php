@@ -77,4 +77,33 @@ class User extends Authenticatable
     {
         return $this->hasMany(Order::class);
     }
+
+    /**
+     * Scope para filtrar usuarios por nombre, email, teléfono, rol o estado (activo/inactivo).
+     */
+    public function scopeFilter($query, $search)
+    {
+        if (!$search) return $query;
+
+        $query->where(function ($q) use ($search) {
+            $q->where('name', 'like', "%$search%")
+                ->orWhere('email', 'like', "%$search%")
+                ->orWhere('phone', 'like', "%$search%")
+                // Buscar por estado activo/inactivo
+                ->orWhere(function ($q2) use ($search) {
+                    if (strtolower($search) === 'activo') {
+                        $q2->whereNull('deleted_at');
+                    } elseif (strtolower($search) === 'inactivo') {
+                        $q2->whereNotNull('deleted_at');
+                    }
+                });
+        });
+
+        // Buscar por rol
+        $query->orWhereHas('roles', function ($q) use ($search) {
+            $q->where('name', 'like', "%$search%");
+        });
+
+        return $query;
+    }
 }

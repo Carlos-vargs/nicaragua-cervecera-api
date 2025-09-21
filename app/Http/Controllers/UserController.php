@@ -12,11 +12,15 @@ class UserController extends Controller
 {
   use AuthorizesRequests;
   /**
-   * Listar todos los usuarios (no eliminados).
+   * Listar todos los usuarios, con opción de búsqueda por query param 'search'.
    */
   public function index()
   {
-    return UserResource::collection(User::withTrashed()->get());
+    $search = request('search');
+
+    $users = User::withTrashed()->filter($search)->get();
+
+    return UserResource::collection($users);
   }
 
   /**
