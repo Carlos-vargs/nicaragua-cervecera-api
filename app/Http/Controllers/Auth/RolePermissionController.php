@@ -22,7 +22,7 @@ class RolePermissionController extends Controller
    */
   public function createRole(CreateRoleRequest $request)
   {
-    $role = Role::create(['name' => $request->name]);
+    $role = Role::create(['name' => $request->name, 'color_badge' => $request->color_badge]);
 
     return response()->json(['role' => $role], 201);
   }

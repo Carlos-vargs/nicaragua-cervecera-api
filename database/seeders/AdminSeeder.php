@@ -26,6 +26,7 @@ class AdminSeeder extends Seeder
     $role = Role::create([
       'name' => 'Administrador',
       'guard_name' => 'sanctum',
+      'color_badge' => 'red',
     ]);
 
     // 3. Permisos agrupados por módulo

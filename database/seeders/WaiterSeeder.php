@@ -29,6 +29,7 @@ class WaiterSeeder extends Seeder
     $waiterRole = Role::firstOrCreate([
       'name' => 'Mesero',
       'guard_name' => 'sanctum',
+      'color_badge' => 'blue',
     ]);
 
     // Asignar permisos al rol mesero
