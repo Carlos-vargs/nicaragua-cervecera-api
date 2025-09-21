@@ -19,7 +19,12 @@ class UserResource extends JsonResource
       'name' => $this->name,
       'email' => $this->email,
       'phone' => $this->phone,
-      'roles' => $this->getRoleNames(),
+      'roles' => $this->roles->map(function ($role) {
+        return [
+          'name' => $role->name,
+          'color_badge' => $role->color_badge,
+        ];
+      })->values(),
       'permissions' => $this->getAllPermissions()->pluck('name'),
       'created_at' => $this->created_at,
       'updated_at' => $this->updated_at,
