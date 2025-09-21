@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Http\Resources\UserResource;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class UserController extends Controller
@@ -15,7 +16,7 @@ class UserController extends Controller
    */
   public function index()
   {
-    return response()->json(User::all());
+    return UserResource::collection(User::all());
   }
 
   /**
@@ -23,7 +24,7 @@ class UserController extends Controller
    */
   public function show(User $user)
   {
-    return response()->json($user);
+    return new UserResource($user);
   }
 
   /**
@@ -34,7 +35,7 @@ class UserController extends Controller
     $data = $request->validated();
     $data['password'] = bcrypt($data['password']);
     $user = User::create($data);
-    return response()->json($user, 201);
+    return (new UserResource($user))->response()->setStatusCode(201);
   }
 
   /**
@@ -47,7 +48,7 @@ class UserController extends Controller
       $data['password'] = bcrypt($data['password']);
     }
     $user->update($data);
-    return response()->json($user);
+    return new UserResource($user);
   }
 
   /**
@@ -57,5 +58,13 @@ class UserController extends Controller
   {
     $user->delete();
     return response()->json(['message' => 'Usuario eliminado correctamente']);
+  }
+
+  /**
+   * Obtener la información del usuario autenticado.
+   */
+  public function me()
+  {
+    return new UserResource(auth()->user());
   }
 }

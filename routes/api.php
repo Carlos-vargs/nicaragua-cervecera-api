@@ -19,11 +19,18 @@ Route::post('/register', [RegisterController::class, 'register']);
 Route::post('/login', [LoginController::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
+    // Endpoint para obtener la información del usuario autenticado
+    Route::get('/me', [UserController::class, 'me']);
+
     // Endpoints for roles and permissions
     Route::post('/roles', [RolePermissionController::class, 'createRole']);
     Route::post('/permissions', [RolePermissionController::class, 'createPermission']);
     Route::post('/assign-role', [RolePermissionController::class, 'assignRoleToUser']);
     Route::post('/assign-permission', [RolePermissionController::class, 'assignPermissionToRole']);
+    Route::post('/assign-permission-user', [RolePermissionController::class, 'assignPermissionToUser']);
+    Route::post('/remove-role', [RolePermissionController::class, 'removeRoleFromUser']);
+    Route::post('/remove-permission', [RolePermissionController::class, 'removePermissionFromRole']);
+    Route::post('/remove-permission-user', [RolePermissionController::class, 'removePermissionFromUser']);
 
     // Endpoints for user management
     Route::get('/users', [UserController::class, 'index']);

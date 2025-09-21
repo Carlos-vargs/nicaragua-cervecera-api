@@ -67,4 +67,56 @@ class RolePermissionController extends Controller
 
     return response()->json(['message' => 'Permission assigned to role successfully']);
   }
+
+  /**
+   * Asigna un permiso directamente a un usuario.
+   * @param Request $request
+   * @return \Illuminate\Http\JsonResponse
+   */
+  public function assignPermissionToUser(AssignPermissionToRoleRequest $request)
+  {
+    $user = User::find($request->user_id);
+    $user->givePermissionTo($request->permission);
+
+    return response()->json(['message' => 'Permission assigned to user successfully']);
+  }
+
+  /**
+   * Remueve un rol de un usuario.
+   * @param Request $request
+   * @return \Illuminate\Http\JsonResponse
+   */
+  public function removeRoleFromUser(AssignRoleToUserRequest $request)
+  {
+    $user = User::find($request->user_id);
+    $user->removeRole($request->role);
+
+    return response()->json(['message' => 'Role removed from user successfully']);
+  }
+
+  /**
+   * Remueve un permiso de un rol.
+   * @param Request $request
+   * @return \Illuminate\Http\JsonResponse
+   */
+  public function removePermissionFromRole(AssignPermissionToRoleRequest $request)
+  {
+    $role = Role::findByName($request->role);
+    $role->revokePermissionTo($request->permission);
+
+    return response()->json(['message' => 'Permission removed from role successfully']);
+  }
+
+  /**
+   * Remueve un permiso directamente de un usuario.
+   * @param Request $request
+   * @return \Illuminate\Http\JsonResponse
+   */
+  public function removePermissionFromUser(AssignPermissionToRoleRequest $request)
+  {
+    $user = User::find($request->user_id);
+    $user->revokePermissionTo($request->permission);
+
+    return response()->json(['message' => 'Permission removed from user successfully']);
+  }
 }
