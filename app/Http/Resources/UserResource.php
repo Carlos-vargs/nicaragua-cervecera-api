@@ -28,6 +28,7 @@ class UserResource extends JsonResource
       'permissions' => $this->getAllPermissions()->pluck('name'),
       'created_at' => $this->created_at,
       'updated_at' => $this->updated_at,
+      'is_active' => is_null($this->deleted_at),
     ];
   }
 }

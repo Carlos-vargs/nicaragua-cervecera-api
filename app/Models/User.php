@@ -18,6 +18,15 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes, HasRoles, HasPermissions;
 
     /**
+     * Override the route model binding to include soft deleted users.
+     */
+    public function resolveRouteBinding($value, $field = null)
+    {
+        $field = $field ?: $this->getRouteKeyName();
+        return static::withTrashed()->where($field, $value)->firstOrFail();
+    }
+
+    /**
      * The name of the guard that is used for authentication.
      *
      * @var string
