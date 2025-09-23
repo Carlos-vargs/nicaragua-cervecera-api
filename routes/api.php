@@ -34,6 +34,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/users', [UserController::class, 'store']);
     Route::put('/users/{user}', [UserController::class, 'update']);
     Route::delete('/users/{user}', [UserController::class, 'destroy']);
+    Route::put('/users/{user}/restore', [UserController::class, 'restore']);
 
     // Endpoints for product management
     Route::get('/products', [ProductController::class, 'index']);

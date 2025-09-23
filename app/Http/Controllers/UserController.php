@@ -11,6 +11,7 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 class UserController extends Controller
 {
   use AuthorizesRequests;
+
   /**
    * Listar todos los usuarios, con opción de búsqueda por query param 'search'.
    */
@@ -70,5 +71,19 @@ class UserController extends Controller
   public function me()
   {
     return new UserResource(auth()->user());
+  }
+
+  /**
+   * Restaurar un usuario eliminado (soft delete).
+   */
+  public function restore(User $user)
+  {
+    if (!$user->trashed()) {
+      return response()->json(['message' => 'El usuario no está eliminado.'], 400);
+    }
+
+    $user->restore();
+
+    return new UserResource($user);
   }
 }
