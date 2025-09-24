@@ -109,7 +109,7 @@ php artisan serve
 
 ### Roles
 
-- `GET /api/roles` → Listar todos los Roles
+- `GET /api/roles` → Listar todos los roles
 - `GET /api/roles/{id}` → Mostrar un rol por ID
 - `POST /api/roles` → Crear un rol
 - `PUT /api/roles/{id}` → Actualizar un rol
