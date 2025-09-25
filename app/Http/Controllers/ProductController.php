@@ -13,22 +13,16 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $query = Product::query();
+        $search = $request->query('search');
+        $perPage = $request->query('per_page', 50);
 
-        if ($name = request()->query('name')) {
-            $query->where('name', 'like', '%' . $name . '%');
-        }
-        if ($price = request()->query('price')) {
-            $query->where('price', $price);
-        }
-        if ($type = request()->query('type')) {
-            $query->where('type', $type);
-        }
+        $products = Product::query()
+            ->filter($search)
+            ->paginate($perPage);
 
-        $perPage = request()->query('per_page', 50);
-        return ProductResource::collection($query->paginate($perPage));
+        return ProductResource::collection($products);
     }
 
     /**

@@ -19,7 +19,10 @@ class UserController extends Controller
   {
     $search = request('search');
 
-    $users = User::withTrashed()->filter($search)->get();
+    $users = User::query()
+      ->withTrashed()
+      ->filter($search)
+      ->get();
 
     return UserResource::collection($users);
   }

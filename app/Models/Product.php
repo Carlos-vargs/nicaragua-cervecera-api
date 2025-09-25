@@ -59,4 +59,22 @@ class Product extends Model
     {
         return $this->morphMany(Upload::class, 'uploadable');
     }
+
+    /**
+     * Scope para filtrar productos por nombre, precio o tipo.
+     *
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param string|null $search
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeFilter($query, $search)
+    {
+        if (!$search) return $query;
+
+        return $query->where(function ($q) use ($search) {
+            $q->where('name', 'like', "%$search%")
+                ->orWhere('price', 'like', "%$search%")
+                ->orWhere('type', 'like', "%$search%");
+        });
+    }
 }
