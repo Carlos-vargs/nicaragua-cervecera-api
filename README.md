@@ -107,22 +107,23 @@ php artisan serve
 - `PUT /api/invoices/{id}` → Actualizar factura
 - `DELETE /api/invoices/{id}` → Eliminar factura
 
+---
+
 ### Roles
 
-- `GET /api/roles` → Listar todos los roles
-- `GET /api/roles/{id}` → Mostrar un rol por ID
 - `POST /api/roles` → Crear un rol
-- `PUT /api/roles/{id}` → Actualizar un rol
-- `DELETE /api/roles/{id}` → Eliminar un rol
+- `POST /api/assign-role` → Asigna un rol a un usuario
+- `POST /api/remove-role` → Remueve un rol de un usuario
+
+---
 
 ### Permisos
 
-- `GET /api/permissions` → Listar todos los permisos
-- `GET /api/permissions/{id}` → Mostrar un permiso por ID
-- `POST /api/roles` → Crear un permiso
-- `PUT /api/roles/{id}` → Actualizar un permiso
-- `DELETE /api/roles/{id}` → Eliminar un permiso
-
+- `POST /api/permissions` → Crear un permiso
+- `POST /api/assign-permission` → Asigna un permiso a un rol
+- `POST /api/assign-permission-user` → Asigna un permiso directamente a un usuario
+- `POST /api/remove-permission` → Remueve un permiso de un rol
+- `PPOST /api/remove-permission-user` → Remueve un permiso de un usuario
 ### Ejemplos de uso
 
 #### Crear usuario
