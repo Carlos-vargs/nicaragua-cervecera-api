@@ -54,7 +54,7 @@ class TableControllerTest extends TestCase
     $response->assertStatus(200)
       ->assertJsonStructure([
         'data' => [
-          '*' => ['id', 'state', 'number']
+          '*' => ['id', 'state', 'code']
         ]
       ]);
   }
@@ -70,7 +70,7 @@ class TableControllerTest extends TestCase
       ->assertJsonFragment([
         'id' => $table->id,
         'state' => $table->state,
-        'number' => $table->number
+        'code' => $table->code
       ]);
   }
 
@@ -81,13 +81,13 @@ class TableControllerTest extends TestCase
   {
     $data = [
       'state' => 'Disponible',
-      'number' => 10
+      'code' => 'T001'
     ];
     $response = $this->postJson('/api/tables', $data);
     $response->assertStatus(201)
       ->assertJsonFragment([
         'state' => 'Disponible',
-        'number' => 10
+        'code' => 'T001'
       ]);
   }
 
@@ -99,13 +99,13 @@ class TableControllerTest extends TestCase
     $table = Table::factory()->create();
     $data = [
       'state' => 'Ocupada',
-      'number' => 20
+      'code' => 'T002'
     ];
     $response = $this->putJson("/api/tables/{$table->id}", $data);
     $response->assertStatus(200)
       ->assertJsonFragment([
         'state' => 'Ocupada',
-        'number' => 20
+        'code' => 'T002'
       ]);
   }
 

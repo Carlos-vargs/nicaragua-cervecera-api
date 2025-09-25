@@ -23,7 +23,7 @@ class TableFactory extends Factory
     {
         return [
             'state' => $this->faker->randomElement(['Disponible', 'Ocupada', 'Reservada']),
-            'number' => $this->faker->unique()->numberBetween(1, 100),
+            'code' => $this->faker->unique()->bothify('T###'),
         ];
     }
 }

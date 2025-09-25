@@ -18,7 +18,7 @@ class Table extends Model
      */
     protected $fillable = [
         'state',
-        'number',
+        'code',
     ];
 
     /**

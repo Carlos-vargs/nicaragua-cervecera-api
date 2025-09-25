@@ -23,7 +23,7 @@ class StoreTableRequest extends FormRequest
   {
     return [
       'state' => ['required', 'in:Disponible,Ocupada,Reservada'],
-      'number' => ['required', 'integer', 'min:1'],
+      'code' => ['required', 'string', 'max:255', 'unique:tables,code'],
     ];
   }
 }

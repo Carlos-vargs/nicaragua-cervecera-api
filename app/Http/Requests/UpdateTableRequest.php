@@ -23,7 +23,7 @@ class UpdateTableRequest extends FormRequest
   {
     return [
       'state' => ['sometimes', 'in:Disponible,Ocupada,Reservada'],
-      'number' => ['sometimes', 'integer', 'min:1'],
+      'code' => ['sometimes', 'string', 'max:255', 'unique:tables,code,' . $this->table->id],
     ];
   }
 }
