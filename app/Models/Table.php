@@ -30,4 +30,21 @@ class Table extends Model
     {
         return $this->hasMany(Order::class);
     }
+
+    /**
+     * Scope para filtrar mesas por estado o código.
+     *
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param string|null $search
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeFilter($query, $search)
+    {
+        if (!$search) return $query;
+
+        return $query->where(function ($q) use ($search) {
+            $q->where('state', 'like', "%$search%")
+                ->orWhere('code', 'like', "%$search%");
+        });
+    }
 }

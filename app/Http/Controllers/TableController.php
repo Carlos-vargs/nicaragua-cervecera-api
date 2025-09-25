@@ -5,16 +5,23 @@ namespace App\Http\Controllers;
 use App\Models\Table;
 use App\Http\Requests\StoreTableRequest;
 use App\Http\Requests\UpdateTableRequest;
+use Illuminate\Http\Request;
 
 class TableController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $perPage = request()->query('per_page', 50);
-        return response()->json(Table::paginate($perPage));
+        $search = $request->query('search');
+        $perPage = $request->query('per_page', 50);
+
+        $tables = Table::query()
+            ->filter($search)
+            ->paginate($perPage);
+
+        return response()->json($tables);
     }
 
     /**
