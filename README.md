@@ -107,6 +107,23 @@ php artisan serve
 - `PUT /api/invoices/{id}` → Actualizar factura
 - `DELETE /api/invoices/{id}` → Eliminar factura
 
+---
+
+### Roles
+
+- `POST /api/roles` → Crear un rol
+- `POST /api/assign-role` → Asigna un rol a un usuario
+- `POST /api/remove-role` → Remueve un rol de un usuario
+
+---
+
+### Permisos
+
+- `POST /api/permissions` → Crear un permiso
+- `POST /api/assign-permission` → Asigna un permiso a un rol
+- `POST /api/assign-permission-user` → Asigna un permiso directamente a un usuario
+- `POST /api/remove-permission` → Remueve un permiso de un rol
+- `PPOST /api/remove-permission-user` → Remueve un permiso de un usuario
 ### Ejemplos de uso
 
 #### Crear usuario
@@ -122,3 +139,4 @@ Authorization: Bearer {TOKEN}
   "password": "12345678"
 }
 ```
+
