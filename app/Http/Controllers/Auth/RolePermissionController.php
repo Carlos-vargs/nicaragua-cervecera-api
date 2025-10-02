@@ -11,6 +11,7 @@ use App\Http\Requests\Auth\AssignPermissionToRoleRequest;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 use App\Models\User;
+use Illuminate\Http\Request;
 
 class RolePermissionController extends Controller
 {
@@ -118,5 +119,33 @@ class RolePermissionController extends Controller
     $user->revokePermissionTo($request->permission);
 
     return response()->json(['message' => 'Permission removed from user successfully']);
+  }
+
+  /**
+   * Retorna todos los roles disponibles (solo admin).
+   * @param \Illuminate\Http\Request $request
+   * @return \Illuminate\Http\JsonResponse
+   */
+  public function availableRoles(Request $request)
+  {
+    if (!$request->user()->hasRole('Administrador')) {
+      return response()->json(['message' => 'Forbidden'], 403);
+    }
+    $roles = Role::all(['id', 'name', 'guard_name']);
+    return response()->json($roles);
+  }
+
+  /**
+   * Retorna todos los permisos disponibles (solo admin).
+   * @param \Illuminate\Http\Request $request
+   * @return \Illuminate\Http\JsonResponse
+   */
+  public function availablePermissions(Request $request)
+  {
+    if (!$request->user()->hasRole('Administrador')) {
+      return response()->json(['message' => 'Forbidden'], 403);
+    }
+    $permissions = Permission::all(['id', 'name', 'guard_name']);
+    return response()->json($permissions);
   }
 }

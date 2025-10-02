@@ -20,7 +20,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Endpoints for roles and permissions
     Route::post('/roles', [RolePermissionController::class, 'createRole']);
+    Route::get('/roles', [RolePermissionController::class, 'availableRoles']);
     Route::post('/permissions', [RolePermissionController::class, 'createPermission']);
+    Route::get('/permissions', [RolePermissionController::class, 'availablePermissions']);
     Route::post('/assign-role', [RolePermissionController::class, 'assignRoleToUser']);
     Route::post('/assign-permission', [RolePermissionController::class, 'assignPermissionToRole']);
     Route::post('/assign-permission-user', [RolePermissionController::class, 'assignPermissionToUser']);
