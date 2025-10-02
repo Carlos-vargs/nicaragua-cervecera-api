@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\ValidDiscountValue;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreProductRequest extends FormRequest
@@ -32,19 +33,7 @@ class StoreProductRequest extends FormRequest
                 'nullable',
                 'numeric',
                 'min:0',
-                function ($attribute, $value, $fail) {
-                    $discountType = $this->input('discount_type');
-                    $price = $this->input('price');
-
-                    if ($discountType === 'percentage' && $value > 100) {
-                        $fail('The discount percentage may not be greater than 100.');
-                    }
-                    if ($discountType === 'fixed') {
-                        if ($value > $price) {
-                            $fail('The fixed discount may not be greater than the product price.');
-                        }
-                    }
-                },
+                new ValidDiscountValue(),
             ],
             'files' => ['sometimes', 'array'],
             'files.*' => ['file', 'mimes:jpg,jpeg,png,gif,webp', 'max:5120'],
