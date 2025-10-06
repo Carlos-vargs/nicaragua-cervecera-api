@@ -27,6 +27,8 @@ class UpdateUserRequest extends FormRequest
       'email' => ['sometimes', 'string', 'email', 'max:255', 'unique:users,email,' . $userId],
       'password' => ['sometimes', 'string', 'min:8'],
       'phone' => ['nullable', 'string', 'max:20'],
+      'roles' => ['required', 'array'],
+      'roles.*' => ['string', 'exists:roles,name'],
     ];
   }
 }
