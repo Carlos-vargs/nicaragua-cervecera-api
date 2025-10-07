@@ -160,6 +160,8 @@ return [
     'attributes'             => [
         'address'                  => 'dirección',
         'code'                     => 'código',
+        'discount_type'           => 'tipo de descuento',
+        'discount_value'          => 'valor de descuento',
         'affiliate_url'            => 'URL de afiliado',
         'age'                      => 'edad',
         'amount'                   => 'cantidad',
