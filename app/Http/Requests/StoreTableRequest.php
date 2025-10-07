@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use App\Rules\TableCodeFormat;
 
 class StoreTableRequest extends FormRequest
 {
@@ -23,7 +24,7 @@ class StoreTableRequest extends FormRequest
   {
     return [
       'state' => ['required', 'in:Disponible,Ocupada,Reservada'],
-      'code' => ['required', 'string', 'max:255', 'unique:tables,code'],
+      'code' => ['required', 'string', 'max:255', 'unique:tables,code', new TableCodeFormat()],
     ];
   }
 }

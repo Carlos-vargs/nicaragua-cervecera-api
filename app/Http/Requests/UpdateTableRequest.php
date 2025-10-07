@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use App\Rules\TableCodeFormat;
 
 class UpdateTableRequest extends FormRequest
 {
@@ -23,7 +24,7 @@ class UpdateTableRequest extends FormRequest
   {
     return [
       'state' => ['sometimes', 'in:Disponible,Ocupada,Reservada'],
-      'code' => ['sometimes', 'string', 'max:255', 'unique:tables,code,' . $this->table->id],
+      'code' => ['sometimes', 'string', 'max:255', 'unique:tables,code,' . $this->table->id, new TableCodeFormat()],
     ];
   }
 }

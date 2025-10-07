@@ -159,6 +159,7 @@ return [
     'uuid'                   => 'El campo :attribute debe ser un UUID válido.',
     'attributes'             => [
         'address'                  => 'dirección',
+        'code'                     => 'código',
         'affiliate_url'            => 'URL de afiliado',
         'age'                      => 'edad',
         'amount'                   => 'cantidad',
