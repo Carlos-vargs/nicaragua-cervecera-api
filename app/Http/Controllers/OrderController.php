@@ -29,6 +29,9 @@ class OrderController extends Controller
         $order = Order::create($data);
 
         $this->syncOrderProducts($order, $request->input('products', []));
+
+        $order->load(['invoice', 'products']);
+
         return new OrderResource($order);
     }
 
@@ -37,7 +40,6 @@ class OrderController extends Controller
      */
     public function show(Order $order)
     {
-        
         return new OrderResource($order);
     }
 
@@ -47,12 +49,16 @@ class OrderController extends Controller
     public function update(UpdateOrderRequest $request, Order $order)
     {
         $data = $request->validated();
-        $order->update($data);
 
-        // Actualizar productos vinculados si vienen en la request
+        // Si vienen productos, sincronizarlos primero para que los totales estén correctos antes de generar factura.
         if ($request->has('products')) {
             $this->syncOrderProducts($order, $request->input('products', []));
         }
+
+        // Actualizar el resto de campos (incluye status)
+        $order->update($data);
+
+        $order->load(['invoice', 'products']);
 
         return new OrderResource($order);
     }

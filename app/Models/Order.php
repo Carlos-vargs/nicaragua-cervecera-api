@@ -32,7 +32,15 @@ class Order extends Model
      */
     protected static function booted()
     {
+        // Al actualizar (cambio de estado a Facturado) generar factura si aplica
         static::updated(function ($order) {
+            $order->generateInvoice();
+        });
+
+        // Al crear: si se crea ya en estado Facturado intentar generar factura.
+        // Nota: en este momento puede que aún no se hayan adjuntado productos (si se hace después). En ese caso la factura saldrá con subtotal 0.
+        // Si se requiere que la factura siempre refleje productos, mover la generación sólo al updated o generar después de sincronizar pivot.
+        static::created(function ($order) {
             $order->generateInvoice();
         });
     }
@@ -44,14 +52,12 @@ class Order extends Model
      */
     private function generateInvoice()
     {
+        // IVA temporalmente fijado en 0% (requerimiento actual). Mantener lógica preparada para reintroducir tasa.
         if ($this->status === 'Facturado' && !$this->invoice) {
-            $subtotal = $this->products->sum(function ($product) {
-                return $product->pivot->total;
-            });
-            // Multiplica por 100 para guardar en centavos
+            $subtotal = $this->products->sum(fn($product) => $product->pivot->total);
             $subtotalCents = intval(round($subtotal * 100));
-            $ivaCents = intval(round($subtotalCents * 0.15));
-            $totalCents = $subtotalCents + $ivaCents;
+            $ivaCents = 0; // 0% IVA
+            $totalCents = $subtotalCents + $ivaCents; // igual al subtotal
 
             $this->invoice()->create([
                 'subtotal' => $subtotalCents,

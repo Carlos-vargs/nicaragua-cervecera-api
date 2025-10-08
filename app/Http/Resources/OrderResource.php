@@ -32,6 +32,17 @@ class OrderResource extends JsonResource
       }),
       'status' => $this->status,
       'notes' => $this->notes,
+      'invoice' => $this->when($this->invoice, function () {
+        return [
+          'id' => $this->invoice->id,
+          'subtotal' => $this->invoice->subtotal,
+          'iva' => $this->invoice->iva,
+          'total' => $this->invoice->total,
+          'payment_method' => $this->invoice->payment_method,
+          'currency' => $this->invoice->currency,
+          'created_at' => $this->invoice->created_at,
+        ];
+      }),
       'created_at' => $this->created_at,
       'updated_at' => $this->updated_at,
     ];
