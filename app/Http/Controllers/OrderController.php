@@ -23,7 +23,11 @@ class OrderController extends Controller
      */
     public function store(StoreOrderRequest $request)
     {
-        $order = Order::create($request->validated());
+        $data = $request->validated();
+        $data['user_id'] = $request->user()->id;
+
+        $order = Order::create($data);
+
         $this->syncOrderProducts($order, $request->input('products', []));
         return new OrderResource($order);
     }
@@ -41,7 +45,8 @@ class OrderController extends Controller
      */
     public function update(UpdateOrderRequest $request, Order $order)
     {
-        $order->update($request->validated());
+        $data = $request->validated();
+        $order->update($data);
 
         // Actualizar productos vinculados si vienen en la request
         if ($request->has('products')) {

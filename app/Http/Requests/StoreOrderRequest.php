@@ -22,7 +22,6 @@ class StoreOrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'user_id' => ['required', 'exists:users,id'],
             'table_id' => ['required', 'exists:tables,id'],
             'status' => ['required', 'in:Pendiente,Procesando,Completado,Facturado,Cancelado'],
             'notes' => ['nullable', 'string'],
