@@ -24,6 +24,15 @@ class Upload extends Model
     ];
 
     /**
+     * The accessors to append to the model's array form.
+     *
+     * @var array<int, string>
+     */
+    protected $appends = [
+        'url'
+    ];
+
+    /**
      * Get the parent uploadable model 
      *
      * @return \Illuminate\Database\Eloquent\Relations\MorphTo
@@ -31,5 +40,15 @@ class Upload extends Model
     public function uploadable(): MorphTo
     {
         return $this->morphTo();
+    }
+
+    /**
+     * Get the full public URL of the uploaded file.
+     *
+     * @return string
+     */
+    public function getUrlAttribute(): string
+    {
+        return rtrim(config('app.url'), '/') . '/storage/' . ltrim($this->source, '/');
     }
 }

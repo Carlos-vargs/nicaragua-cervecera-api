@@ -20,6 +20,7 @@ class ProductController extends Controller
 
         $products = Product::query()
             ->filter($search)
+            ->with('uploads')
             ->paginate($perPage);
 
         return ProductResource::collection($products);
@@ -44,7 +45,7 @@ class ProductController extends Controller
             $uploadController->store($uploadRequest);
         }
 
-        return new ProductResource($product);
+        return new ProductResource($product->load('uploads'));
     }
 
     /**
@@ -52,6 +53,7 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
+        $product->load('uploads');
         return new ProductResource($product);
     }
 
@@ -74,7 +76,7 @@ class ProductController extends Controller
             $uploadController->store($uploadRequest);
         }
 
-        return new ProductResource($product);
+        return new ProductResource($product->load('uploads'));
     }
 
     /**

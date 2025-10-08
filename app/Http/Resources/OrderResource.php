@@ -17,9 +17,19 @@ class OrderResource extends JsonResource
       ],
       'table' => [
         'id' => $this->table?->id,
-        'number' => $this->table?->number,
+        'code' => $this->table?->code,
         'state' => $this->table?->state,
       ],
+      'products' => $this->products->map(function ($product) {
+        return [
+          'id' => $product->id,
+          'name' => $product->name,
+          'price' => $product->pivot->price,
+          'quantity' => $product->pivot->quantity,
+          'total' => $product->pivot->total,
+
+        ];
+      }),
       'status' => $this->status,
       'notes' => $this->notes,
       'created_at' => $this->created_at,

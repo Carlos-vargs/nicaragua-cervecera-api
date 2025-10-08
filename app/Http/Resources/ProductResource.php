@@ -14,6 +14,17 @@ class ProductResource extends JsonResource
    */
   public function toArray($request)
   {
+    $images = $this->whenLoaded('uploads', function () {
+      return $this->uploads
+        ->filter(fn($u) => str_starts_with($u->type, 'image/'))
+        ->map(fn($u) => [
+          'id' => $u->id,
+          'name' => $u->name,
+          'type' => $u->type,
+          'url' => $u->url,
+        ])->values();
+    }, []);
+
     return [
       'id' => $this->id,
       'name' => $this->name,
@@ -23,7 +34,9 @@ class ProductResource extends JsonResource
       'type' => $this->type,
       'discount_type' => $this->discount_type,
       'discount_value' => $this->discount_value,
-      'uploads' => UploadResource::collection($this->uploads),
+      'images' => $images,
+      // Kept for backward compatibility if frontend already using uploads
+      'uploads' => UploadResource::collection($this->whenLoaded('uploads', $this->uploads)),
     ];
   }
 }
