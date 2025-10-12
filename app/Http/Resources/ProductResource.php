@@ -34,6 +34,8 @@ class ProductResource extends JsonResource
       'type' => $this->type,
       'discount_type' => $this->discount_type,
       'discount_value' => $this->discount_value,
+      'currency' => $this->currency,
+      'currency_symbol' => $this->currency == 'NIO' ? 'C$' : '$',
       'images' => $images,
       // Kept for backward compatibility if frontend already using uploads
       'uploads' => UploadResource::collection($this->whenLoaded('uploads', $this->uploads)),
