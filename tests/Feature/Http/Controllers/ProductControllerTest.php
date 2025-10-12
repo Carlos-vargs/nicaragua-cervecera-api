@@ -95,6 +95,7 @@ class ProductControllerTest extends TestCase
                 'type' => $product->type,
                 'discount_type' => $product->discount_type,
                 'discount_value' => $product->discount_value,
+                'currency' => $product->currency
             ]);
     }
 
@@ -112,6 +113,7 @@ class ProductControllerTest extends TestCase
             'type' => 'negra',
             'discount_type' => 'percentage',
             'discount_value' => 15.00,
+            'currency' => 'NIO'
         ];
         $response = $this->putJson("/api/products/{$product->id}", $data);
         $response->assertStatus(200)
@@ -123,6 +125,7 @@ class ProductControllerTest extends TestCase
                 'type' => 'negra',
                 'discount_type' => 'percentage',
                 'discount_value' => '15.00',
+                'currency' => 'NIO'
             ]);
     }
 
