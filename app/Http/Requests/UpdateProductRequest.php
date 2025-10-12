@@ -28,6 +28,7 @@ class UpdateProductRequest extends FormRequest
             'price' => ['sometimes', 'numeric', 'min:0'],
             'stock' => ['sometimes', 'numeric', 'min:0'],
             'type' => ['sometimes', 'string', 'max:255'],
+            'currency' => ['required', 'string', 'in:NIO,USD'],
             'discount_type' => [
                 'nullable',
                 'string',

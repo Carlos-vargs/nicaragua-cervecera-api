@@ -28,6 +28,7 @@ class StoreProductRequest extends FormRequest
             'price' => ['required', 'numeric', 'min:0'],
             'stock' => ['required', 'numeric', 'min:0'],
             'type' => ['required', 'string', 'max:255'],
+            'currency' => ['required', 'string', 'in:NIO,USD'],
             'discount_type' => [
                 'nullable',
                 'string',
