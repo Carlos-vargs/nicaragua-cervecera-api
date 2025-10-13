@@ -19,6 +19,7 @@ class OrderResource extends JsonResource
         'id' => $this->table?->id,
         'code' => $this->table?->code,
         'state' => $this->table?->state,
+        'number' => $this->table?->number
       ],
       'products' => $this->products->map(function ($product) {
         return [

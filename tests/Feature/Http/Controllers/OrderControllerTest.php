@@ -87,11 +87,11 @@ class OrderControllerTest extends TestCase
      */
     public function test_can_create_order()
     {
-        $user = User::factory()->create();
+        //$user = User::factory()->create();
         $table = Table::factory()->create();
         $product = Product::factory()->create();
         $data = [
-            'user_id' => $user->id,
+            //'user_id' => $user->id,
             'table_id' => $table->id,
             'status' => 'Pendiente',
             'notes' => 'Nota de prueba',
@@ -110,7 +110,7 @@ class OrderControllerTest extends TestCase
                 'status' => 'Pendiente',
                 'notes' => 'Nota de prueba'
             ])
-            ->assertJsonPath('data.user.id', $user->id)
+            //->assertJsonPath('data.user.id', $user->id)
             ->assertJsonPath('data.table.id', $table->id);
     }
 

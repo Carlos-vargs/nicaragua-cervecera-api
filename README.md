@@ -124,6 +124,7 @@ php artisan serve
 - `POST /api/assign-permission-user` → Asigna un permiso directamente a un usuario
 - `POST /api/remove-permission` → Remueve un permiso de un rol
 - `PPOST /api/remove-permission-user` → Remueve un permiso de un usuario
+
 ### Ejemplos de uso
 
 #### Crear usuario
@@ -139,4 +140,3 @@ Authorization: Bearer {TOKEN}
   "password": "12345678"
 }
 ```
-

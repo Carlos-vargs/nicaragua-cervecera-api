@@ -25,6 +25,7 @@ class Product extends Model
         'type',
         'discount_type',
         'discount_value',
+        'currency'
     ];
 
     /**

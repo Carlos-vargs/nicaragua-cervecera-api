@@ -6,6 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use App\Models\User;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class UserControllerTest extends TestCase
 {
@@ -32,6 +33,13 @@ class UserControllerTest extends TestCase
                 'module' => 'Usuario'
             ]);
         }
+        // Crear el rol Administrador y asignarle permisos
+        $rolAdmin = Role::firstOrCreate([
+            'name' => 'Administrador',
+            'guard_name' => 'sanctum',
+        ]);
+        $rolAdmin->givePermissionTo($permisos);
+
         // Crea un usuario y autentícalo
         $user = User::factory()->create([
             'name' => 'Test User',
@@ -52,7 +60,9 @@ class UserControllerTest extends TestCase
         $response = $this->getJson('/api/users');
         $response->assertStatus(200)
             ->assertJsonStructure([
-                '*' => ['id', 'name', 'email', 'phone']
+                'data' => [
+                    '*' => ['id', 'name', 'email', 'phone']
+                ]
             ]);
     }
 
@@ -81,7 +91,8 @@ class UserControllerTest extends TestCase
             'name' => 'Nuevo Usuario',
             'email' => 'nuevo@example.com',
             'password' => 'password',
-            'phone' => '123456789'
+            'phone' => '123456789',
+            'roles' => ['Administrador']
         ];
         $response = $this->postJson('/api/users', $data);
         $response->assertStatus(201)
@@ -101,10 +112,12 @@ class UserControllerTest extends TestCase
         $data = [
             'name' => 'Usuario Actualizado',
             'email' => 'actualizado@example.com',
-            'phone' => '987654321'
+            'phone' => '987654321',
+            'roles' => ['Administrador']
         ];
         $response = $this->putJson("/api/users/{$user->id}", $data);
         $response->assertStatus(200)
+        ->assertJsonPath('data.roles.0.name', 'Administrador')
             ->assertJsonFragment([
                 'id' => $user->id,
                 'name' => 'Usuario Actualizado',

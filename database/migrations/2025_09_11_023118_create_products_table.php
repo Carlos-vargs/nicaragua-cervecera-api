@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('type');
             $table->enum('discount_type', ['percentage', 'fixed'])->nullable();
             $table->decimal('discount_value', 12, 2)->nullable();
+            $table->enum('currency', ['USD', 'NIO'])->default('NIO');
             $table->timestamps();
             $table->softDeletes();
         });
