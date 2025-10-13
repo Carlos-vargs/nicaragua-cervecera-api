@@ -49,6 +49,6 @@ class Upload extends Model
      */
     public function getUrlAttribute(): string
     {
-        return rtrim(config('app.url'), '/') . '/storage/' . ltrim($this->source, '/');
+        return config('app.url') . 'storage/' . ltrim($this->source, '/');
     }
 }

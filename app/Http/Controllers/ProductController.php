@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
+use App\Http\Requests\StoreUploadRequest;
 use App\Http\Resources\ProductResource;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -36,7 +37,7 @@ class ProductController extends Controller
         // Si hay archivos en la request, los vinculamos al producto usando UploadController
         if ($request->hasFile('files')) {
             $uploadController = new UploadController();
-            $uploadRequest = new Request();
+            $uploadRequest = new StoreUploadRequest();
             $uploadRequest->files->set('files', $request->file('files'));
             $uploadRequest->merge([
                 'uploadable_id' => $product->id,
@@ -67,7 +68,7 @@ class ProductController extends Controller
         // Si hay archivos en la request, los vinculamos al producto usando UploadController
         if ($request->hasFile('files')) {
             $uploadController = new UploadController();
-            $uploadRequest = new Request();
+            $uploadRequest = new StoreUploadRequest();
             $uploadRequest->files->set('files', $request->file('files'));
             $uploadRequest->merge([
                 'uploadable_id' => $product->id,
