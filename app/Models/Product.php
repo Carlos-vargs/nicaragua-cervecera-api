@@ -52,6 +52,17 @@ class Product extends Model
     }
 
     /**
+     * The variants that belong to the Product
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function variants(): BelongsToMany
+    {
+        return $this->belongsToMany(Variant::class, 'products_variants')
+            ->withTimestamps();
+    }
+
+    /**
      * Get all of the uploads for the Product
      *
      * @return \Illuminate\Database\Eloquent\Relations\MorphMany
