@@ -44,6 +44,8 @@ class StoreProductRequest extends FormRequest
             ],
             'files' => ['sometimes', 'array'],
             'files.*' => ['file', 'mimes:jpg,jpeg,png,gif,webp', 'max:5120'],
+            'variants' => ['sometimes', 'array'],
+            'variants.*' => ['integer', 'exists:variants,id'],
         ];
     }
 }
