@@ -29,6 +29,7 @@ class Variant extends Model
      */
     protected $casts = [
         'price_modifier' => 'decimal:2',
+        
     ];
 
     /**
