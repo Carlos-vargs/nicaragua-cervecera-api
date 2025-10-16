@@ -74,4 +74,10 @@
         Route::post('/variants', [VariantController::class, 'store']);
         Route::put('/variants/{variant}', [VariantController::class, 'update']);
         Route::delete('/variants/{variant}', [VariantController::class, 'destroy']);
+
+        // Endpoints for upload management
+        Route::get('/uploads', [UploadController::class, 'index']);
+        Route::get('/uploads/{upload}', [UploadController::class, 'show']);
+        Route::post('/uploads', [UploadController::class, 'store']);
+        Route::delete('/uploads/{upload}', [UploadController::class, 'destroy']);
     });

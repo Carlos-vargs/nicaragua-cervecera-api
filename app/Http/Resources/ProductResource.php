@@ -39,6 +39,7 @@ class ProductResource extends JsonResource
       'images' => $images,
       // Kept for backward compatibility if frontend already using uploads
       'uploads' => UploadResource::collection($this->whenLoaded('uploads', $this->uploads)),
+      'variants' => VariantResource::collection($this->whenLoaded('variants', $this->variants)),
     ];
   }
 }

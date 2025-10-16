@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreUploadRequest;
 use App\Http\Requests\UpdateUploadRequest;
+use App\Http\Resources\UploadResource;
 use App\Models\Upload;
 
 class UploadController extends Controller
@@ -14,14 +15,14 @@ class UploadController extends Controller
     public function index()
     {
         /** @var \App\Models\User $user */
-        $user = auth()->user();
+        $user = request()->user();
         $perPage = request()->query('per_page', 15);
 
         $uploads = Upload::where('uploadable_id', $user->id)
             ->where('uploadable_type', get_class($user))
             ->paginate($perPage);
 
-        return response()->json($uploads);
+        return UploadResource::collection($uploads);
     }
 
     /**
@@ -47,7 +48,9 @@ class UploadController extends Controller
 
                 $uploads[] = $upload;
             }
-            return response()->json($uploads, 201);
+            return UploadResource::collection(collect($uploads))
+                ->response()
+                ->setStatusCode(201);
         }
 
         return response()->json(['error' => 'No files uploaded'], 400);
@@ -58,7 +61,7 @@ class UploadController extends Controller
      */
     public function show(Upload $upload)
     {
-        //
+        return new UploadResource($upload);
     }
 
     /**
