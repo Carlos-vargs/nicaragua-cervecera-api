@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('uploads', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('uploadable_id');
-            $table->string('uploadable_type');
+            $table->unsignedBigInteger('uploadable_id')->nullable();
+            $table->string('uploadable_type')->nullable();
             $table->string('name');
             $table->string('type');
             $table->string('source');
