@@ -43,7 +43,7 @@ class StoreProductRequest extends FormRequest
                 new ValidDiscountValue(),
             ],
             'files' => ['sometimes', 'array'],
-            'files.*' => ['file', 'mimes:jpg,jpeg,png,gif,webp', 'max:5120'],
+            'files.*' => ['integer', 'exists:uploads,id'],
             'variants' => ['sometimes', 'array'],
             'variants.*' => ['integer', 'exists:variants,id'],
         ];

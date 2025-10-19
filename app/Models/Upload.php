@@ -33,7 +33,7 @@ class Upload extends Model
     ];
 
     /**
-     * Get the parent uploadable model 
+     * Get the parent uploadable model
      *
      * @return \Illuminate\Database\Eloquent\Relations\MorphTo
      */
@@ -49,6 +49,8 @@ class Upload extends Model
      */
     public function getUrlAttribute(): string
     {
-        return config('app.url') . 'storage/' . ltrim($this->source, '/');
+        // Ensure we generate a proper URL to the public storage disk
+        $path = 'storage/' . ltrim($this->source, '/');
+        return asset($path);
     }
 }

@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateProductRequest;
 use App\Http\Requests\StoreUploadRequest;
 use App\Http\Resources\ProductResource;
 use App\Models\Product;
+use App\Models\Upload;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -35,13 +36,13 @@ class ProductController extends Controller
 		$product = Product::create($request->validated());
 
 		// Sincronizar variantes si vienen en la solicitud (si es un arreglo vacío, se desasocian todas)
-		if ($request->filled('variants')) {
+		if ($request->has('variants')) {
 			$product->variants()->sync($request->input('variants', []));
 		}
 
-		// Si hay archivos en la request, los vinculamos al producto usando UploadController
-		if ($request->hasFile('files')) {
-			$product->uploads()->sync($request->input('files', []));
+		// Si hay archivos en la request, sincronizarlos limpiamente con el producto
+		if ($request->has('files')) {
+			$product->syncUploads($request->input('files', []));
 		}
 
 		return new ProductResource($product->load('uploads'));
@@ -64,13 +65,13 @@ class ProductController extends Controller
 		$product->update($request->validated());
 
 		// Sincronizar variantes si vienen en la solicitud (si es un arreglo vacío, se desasocian todas)
-		if ($request->filled('variants')) {
+		if ($request->has('variants')) {
 			$product->variants()->sync($request->input('variants', []));
 		}
 
-		// Si hay archivos en la request, los vinculamos al producto usando UploadController
-		if ($request->hasFile('files')) {
-			$product->uploads()->sync($request->input('files', []));
+		// Si hay archivos en la request, sincronizarlos limpiamente con el producto
+		if ($request->has('files')) {
+			$product->syncUploads($request->input('files', []));
 		}
 
 		return new ProductResource($product->load(['uploads', 'variants']));

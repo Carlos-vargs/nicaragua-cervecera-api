@@ -34,8 +34,8 @@ class UploadController extends Controller
 
         if ($request->hasFile('files')) {
             foreach ($request->file('files') as $file) {
-                // Reemplaza espacios en el nombre del archivo antes de guardar
-                $filename = str_replace(' ', '_', $file->getClientOriginalName());
+                // Limpia el nombre del archivo eliminando caracteres especiales
+                $filename = preg_replace('/[^A-Za-z0-9._-]/', '_', $file->getClientOriginalName());
                 $path = $file->storeAs('uploads', $filename, 'public');
 
                 $upload = Upload::create([

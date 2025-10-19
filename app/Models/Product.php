@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
+use App\Models\Upload;
 
 class Product extends Model
 {
@@ -70,6 +72,33 @@ class Product extends Model
     public function uploads(): MorphMany
     {
         return $this->morphMany(Upload::class, 'uploadable');
+    }
+
+    /**
+     * Sync uploads by IDs to this product (polymorphic relation).
+     * Passing an empty array detaches all current uploads.
+     *
+     * @param array<int> $fileIds
+     */
+    public function syncUploads(array $fileIds): void
+    {
+        DB::transaction(function () use ($fileIds) {
+            // Detach current uploads not in the list (or all if empty)
+            $this->uploads()
+                ->when(count($fileIds) > 0, fn($q) => $q->whereNotIn('id', $fileIds))
+                ->update([
+                    'uploadable_id' => null,
+                    'uploadable_type' => null,
+                ]);
+
+            // Attach provided uploads to this product
+            if (!empty($fileIds)) {
+                Upload::whereIn('id', $fileIds)->update([
+                    'uploadable_id' => $this->id,
+                    'uploadable_type' => self::class,
+                ]);
+            }
+        });
     }
 
     /**
