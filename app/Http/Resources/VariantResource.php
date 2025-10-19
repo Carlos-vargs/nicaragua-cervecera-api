@@ -18,7 +18,7 @@ class VariantResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'price_modifier' => $this->price_modifier,
+            'price_modifier' => (float) $this->price_modifier,
             'currency' => $this->currency,
             'currency_symbol' => $this->currency == 'NIO' ? 'C$' : '$',
         ];
