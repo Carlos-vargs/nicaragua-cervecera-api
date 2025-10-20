@@ -28,6 +28,8 @@ class UpdateInvoiceRequest extends FormRequest
             'total' => ['sometimes', 'integer', 'min:0'],
             'payment_method' => ['nullable', 'string', 'max:255'],
             'currency' => ['nullable', 'string', 'max:10'],
+            'amount_received' => ['required_with:change', 'integer', 'min:0'],
+            'change' => ['required_with:amount_received', 'integer', 'min:0'],
         ];
     }
 }

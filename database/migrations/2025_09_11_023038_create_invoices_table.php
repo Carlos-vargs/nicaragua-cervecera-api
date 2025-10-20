@@ -19,6 +19,8 @@ return new class extends Migration
             $table->bigInteger('total');
             $table->string('payment_method')->nullable();
             $table->string('currency')->nullable();
+            $table->bigInteger('amount_received')->default(0);
+            $table->bigInteger('change')->default(0);
             $table->timestamps();
             $table->softDeletes();
         });
