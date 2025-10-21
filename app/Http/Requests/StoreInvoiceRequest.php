@@ -27,7 +27,7 @@ class StoreInvoiceRequest extends FormRequest
             'iva' => ['required', 'integer', 'min:0'],
             'total' => ['required', 'integer', 'min:0'],
             'payment_method' => ['nullable', 'string', 'max:255'],
-            'currency' => ['nullable', 'string', 'max:10'],
+            'currency' => ['nullable', 'string', 'max:10', 'in:USD,NIO'],
             'amount_received' => ['required_with:change', 'integer', 'min:0'],
             'change' => ['required_with:amount_received', 'integer', 'min:0'],
         ];

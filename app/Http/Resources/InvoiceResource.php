@@ -17,10 +17,12 @@ class InvoiceResource extends JsonResource
     {
         $productCurrency = $this->order?->products->first()?->currency;
         $productCurrencySymbol = $productCurrency === 'USD' ? '$' : 'C$';
+        $invoiceCurrencySymbol = $this->currency === 'USD' ? '$' : 'C$';
 
         return [
             'id' => $this->id,
             'order_id' => $this->order_id,
+            'currency' => $this->currency,
 
             // Valores en centavos
             'subtotal_cents' => $this->subtotal,
@@ -40,7 +42,7 @@ class InvoiceResource extends JsonResource
             'subtotal_formatted' => $productCurrencySymbol . ' ' . number_format(AmountHelper::toNormalAmount($this->subtotal), 2),
             'iva_formatted' => $productCurrencySymbol . ' ' . number_format(AmountHelper::toNormalAmount($this->iva), 2),
             'total_formatted' => $productCurrencySymbol . ' ' . number_format(AmountHelper::toNormalAmount($this->total), 2),
-            'amount_received_formatted' => $productCurrencySymbol . ' ' . number_format(AmountHelper::toNormalAmount($this->amount_received), 2),
+            'amount_received_formatted' => $invoiceCurrencySymbol . ' ' . number_format(AmountHelper::toNormalAmount($this->amount_received), 2),
             'change_formatted' => $productCurrencySymbol . ' ' . number_format(AmountHelper::toNormalAmount($this->change), 2),
 
             // Moneda y símbolo del producto
