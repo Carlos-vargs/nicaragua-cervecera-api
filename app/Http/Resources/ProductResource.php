@@ -21,6 +21,7 @@ class ProductResource extends JsonResource
             'price' => (float) $this->price,
             'stock' => (float) $this->stock,
             'type' => $this->type,
+            'quantity' => $this->pivot->quantity ?? 0,
             'discount_type' => $this->discount_type,
             'discount_value' => (float) $this->discount_value,
             'currency' => $this->currency,
