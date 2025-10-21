@@ -54,7 +54,19 @@ class Order extends Model
     {
         // IVA temporalmente fijado en 0% (requerimiento actual). Mantener lógica preparada para reintroducir tasa.
         if ($this->status === 'Facturado' && !$this->invoice) {
-            $subtotal = $this->products->sum(fn($product) => $product->pivot->total);
+            $subtotal = 0;
+            foreach ($this->products as $product) {
+                $baseTotal = $product->pivot->total;
+                $variantExtra = 0;
+                // Verifica si hay variantes asociadas al producto durante la creacion de la orden
+                if ($product->variants->isNotEmpty()) {
+                    $variants = $product->variants->pluck('price_modifier')->toArray();
+                    foreach ($variants as $priceModifier) {
+                        $variantExtra += $priceModifier * $product->pivot->quantity;
+                    }
+                }
+                $subtotal += (float) $baseTotal +  (float) $variantExtra;
+            }
             $subtotalCents = intval(round($subtotal * 100));
             $ivaCents = 0; // 0% IVA
             $totalCents = $subtotalCents + $ivaCents; // igual al subtotal
